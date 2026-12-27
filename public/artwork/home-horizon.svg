@@ -1,0 +1,75 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Golden morning horizon over modern terrace">
+  <defs>
+    <linearGradient id="sky" x1="800" y1="0" x2="800" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7E2EE"/>
+      <stop offset="38%" stop-color="#EDE7DD"/>
+      <stop offset="72%" stop-color="#F7DEC4"/>
+      <stop offset="100%" stop-color="#F4C7A1"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1110 355) rotate(90) scale(340 520)">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95"/>
+      <stop offset="32%" stop-color="#FDE68A" stop-opacity="0.58"/>
+      <stop offset="70%" stop-color="#FDBA74" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FDBA74" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hill1" x1="800" y1="440" x2="800" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8C3CD"/>
+      <stop offset="100%" stop-color="#96A4B0"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="800" y1="490" x2="800" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A9CA1"/>
+      <stop offset="100%" stop-color="#5E7378"/>
+    </linearGradient>
+    <linearGradient id="hill3" x1="800" y1="560" x2="800" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A5D61"/>
+      <stop offset="100%" stop-color="#2D3C40"/>
+    </linearGradient>
+    <linearGradient id="terrace" x1="0" y1="680" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6DDD0"/>
+      <stop offset="55%" stop-color="#D7CBBA"/>
+      <stop offset="100%" stop-color="#C6B8A3"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="360" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F1E8"/>
+      <stop offset="100%" stop-color="#DFD5C5"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.035"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <ellipse cx="1110" cy="355" rx="520" ry="340" fill="url(#sunGlow)"/>
+  <circle cx="1110" cy="360" r="68" fill="#FFFDF5" fill-opacity="0.9"/>
+  <!-- Soft high clouds -->
+  <ellipse cx="420" cy="210" rx="210" ry="26" fill="#FFFFFF" fill-opacity="0.34"/>
+  <ellipse cx="520" cy="224" rx="140" ry="18" fill="#FFFFFF" fill-opacity="0.28"/>
+  <ellipse cx="1290" cy="180" rx="170" ry="19" fill="#FFFFFF" fill-opacity="0.25"/>
+  <!-- Layered misty hills -->
+  <path d="M0 520C210 460 440 445 690 480C940 515 1170 430 1420 455C1500 463 1555 478 1600 492V760H0V520Z" fill="url(#hill1)"/>
+  <path d="M0 585C240 525 510 505 780 555C1050 605 1290 500 1600 545V800H0V585Z" fill="url(#hill2)"/>
+  <path d="M0 645C310 605 620 615 920 635C1190 652 1410 585 1600 612V820H0V645Z" fill="url(#hill3)"/>
+  <!-- Calm valley mist -->
+  <rect y="560" width="1600" height="140" fill="#FFF7ED" fill-opacity="0.14"/>
+  <!-- Architectural terrace floor -->
+  <polygon points="0,715 1600,675 1600,900 0,900" fill="url(#terrace)"/>
+  <line x1="0" y1="715" x2="1600" y2="675" stroke="#FAF6F0" stroke-width="3" stroke-opacity="0.7"/>
+  <!-- Low stone parapet -->
+  <polygon points="280,685 1600,652 1600,678 280,715" fill="#EDE6DB" fill-opacity="0.75"/>
+  <!-- Soft sun shadows on terrace -->
+  <polygon points="360,712 720,702 520,900 120,900" fill="#B5A48C" fill-opacity="0.32"/>
+  <polygon points="880,695 1120,689 960,900 720,900" fill="#B5A48C" fill-opacity="0.18"/>
+  <!-- Minimal architectural arch framing left -->
+  <path d="M0 0H330V900H0V0ZM180 120C235 120 278 164 278 219V695H82V219C82 164 126 120 180 120Z" fill="url(#arch)" opacity="0.28"/>
+  <!-- Minimal ceramic vessel -->
+  <ellipse cx="1290" cy="708" rx="44" ry="8" fill="#9A8974" fill-opacity="0.35"/>
+  <path d="M1262 668C1258 642 1272 624 1290 624C1308 624 1322 642 1318 668C1315 688 1304 704 1290 704C1276 704 1265 688 1262 668Z" fill="#ECE4D7"/>
+  <path d="M1290 624C1294 585 1310 554 1332 526" stroke="#4D5F53" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="1312" cy="560" rx="18" ry="7" transform="rotate(-38 1312 560)" fill="#5F7562"/>
+  <ellipse cx="1334" cy="534" rx="15" ry="6" transform="rotate(-55 1334 534)" fill="#708770"/>
+  <ellipse cx="1298" cy="590" rx="14" ry="5.5" transform="rotate(24 1298 590)" fill="#506452"/>
+  <rect width="1600" height="900" filter="url(#grain)"/>
+</svg>

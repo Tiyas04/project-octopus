@@ -1,0 +1,47 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alpine mountain pass at blue hour">
+  <defs>
+    <linearGradient id="tSky" x1="800" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="48%" stop-color="#457B9D"/>
+      <stop offset="85%" stop-color="#98C1D9"/>
+      <stop offset="100%" stop-color="#E0FBFC"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="800" y1="530" x2="800" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A89A8"/>
+      <stop offset="45%" stop-color="#1D5B79"/>
+      <stop offset="100%" stop-color="#0E2F44"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="540" fill="url(#tSky)"/>
+  <circle cx="1180" cy="190" r="38" fill="#F1FAEE" fill-opacity="0.88"/>
+  <!-- Far snowy peaks -->
+  <polygon points="0,540 240,260 480,540" fill="#6B8EAE"/>
+  <polygon points="240,260 320,350 265,375 215,340" fill="#E9F2F7" fill-opacity="0.85"/>
+  <polygon points="340,540 680,180 1020,540" fill="#4C7294"/>
+  <polygon points="680,180 800,308 722,328 660,295 612,330" fill="#F4F9FC" fill-opacity="0.9"/>
+  <polygon points="880,540 1240,230 1600,540" fill="#3B6182"/>
+  <polygon points="1240,230 1356,332 1280,350 1210,322 1170,350" fill="#E6F2F8" fill-opacity="0.82"/>
+  <!-- Alpine lake -->
+  <rect y="530" width="1600" height="370" fill="url(#lake)"/>
+  <!-- Mirror reflection of central peak -->
+  <polygon points="390,530 680,790 970,530" fill="#98C1D9" fill-opacity="0.22"/>
+  <!-- Gentle lake ripples -->
+  <g stroke="#E0FBFC" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round">
+    <line x1="220" y1="600" x2="480" y2="600"/>
+    <line x1="880" y1="628" x2="1280" y2="628"/>
+    <line x1="560" y1="690" x2="860" y2="690"/>
+    <line x1="1020" y1="740" x2="1340" y2="740"/>
+  </g>
+  <!-- Winding scenic foreground ridge & road -->
+  <path d="M0 615C260 600 440 660 660 725C920 802 1240 825 1600 795V900H0V615Z" fill="#1D3E3B"/>
+  <path d="M0 695C240 690 420 740 640 805C880 875 1190 885 1600 865V900H0V695Z" fill="#142B2A"/>
+  <!-- Subtle golden winding road ribbon -->
+  <path d="M120 900C240 820 380 800 540 835C700 870 920 860 1120 818" stroke="#E0B879" stroke-opacity="0.72" stroke-width="10" stroke-linecap="round"/>
+  <!-- Pine silhouettes -->
+  <g fill="#0E2220">
+    <polygon points="110,645 142,540 174,645"/>
+    <polygon points="168,655 196,568 224,655"/>
+    <polygon points="1420,810 1460,670 1500,810"/>
+    <polygon points="1490,820 1525,705 1560,820"/>
+  </g>
+</svg>

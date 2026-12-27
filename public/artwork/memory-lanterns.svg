@@ -1,0 +1,38 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warm evening festival lanterns over water">
+  <defs>
+    <linearGradient id="nightSky" x1="600" y1="0" x2="600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="55%" stop-color="#1C2541"/>
+      <stop offset="100%" stop-color="#3A2D42"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(1)">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#nightSky)"/>
+  <!-- Glow halos -->
+  <circle cx="280" cy="340" r="120" fill="#F59E0B" fill-opacity="0.18"/>
+  <circle cx="620" cy="240" r="160" fill="#FBBF24" fill-opacity="0.22"/>
+  <circle cx="940" cy="390" r="130" fill="#FB923C" fill-opacity="0.18"/>
+  <circle cx="480" cy="510" r="95" fill="#FDE047" fill-opacity="0.15"/>
+  <!-- Floating lanterns -->
+  <g>
+    <rect x="252" y="300" width="56" height="72" rx="14" fill="#FBBF24"/>
+    <rect x="264" y="324" width="32" height="36" rx="8" fill="#FEF9C3"/>
+    <rect x="582" y="185" width="76" height="98" rx="18" fill="#F59E0B"/>
+    <rect x="598" y="218" width="44" height="48" rx="10" fill="#FEFCE8"/>
+    <rect x="908" y="346" width="64" height="82" rx="16" fill="#FB923C"/>
+    <rect x="922" y="374" width="36" height="40" rx="9" fill="#FEF3C7"/>
+    <rect x="458" y="480" width="44" height="58" rx="12" fill="#FCD34D"/>
+    <rect x="760" y="128" width="34" height="44" rx="9" fill="#FBBF24" fill-opacity="0.8"/>
+    <rect x="148" y="176" width="30" height="40" rx="8" fill="#FDE68A" fill-opacity="0.72"/>
+    <rect x="1040" y="210" width="38" height="48" rx="10" fill="#F59E0B" fill-opacity="0.85"/>
+  </g>
+  <!-- Water horizon & reflections -->
+  <rect y="690" width="1200" height="210" fill="#090F22"/>
+  <ellipse cx="620" cy="755" rx="90" ry="12" fill="#FBBF24" fill-opacity="0.28"/>
+  <ellipse cx="280" cy="790" rx="54" ry="8" fill="#FBBF24" fill-opacity="0.22"/>
+  <ellipse cx="940" cy="770" rx="68" ry="9" fill="#FB923C" fill-opacity="0.22"/>
+</svg>

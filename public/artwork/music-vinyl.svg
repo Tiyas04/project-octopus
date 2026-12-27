@@ -1,0 +1,56 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atmospheric vinyl turntable">
+  <defs>
+    <radialGradient id="roomGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 500) scale(560)">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="45%" stop-color="#151329"/>
+      <stop offset="100%" stop-color="#07070E"/>
+    </radialGradient>
+    <radialGradient id="vinylDisc" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(470 500) scale(360)">
+      <stop offset="0%" stop-color="#111119"/>
+      <stop offset="68%" stop-color="#0B0B11"/>
+      <stop offset="100%" stop-color="#1A1826"/>
+    </radialGradient>
+    <linearGradient id="vinylSheen" x1="140" y1="180" x2="800" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.28"/>
+      <stop offset="35%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="label" x1="390" y1="420" x2="550" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#roomGlow)"/>
+  <!-- Platter shadow -->
+  <circle cx="470" cy="518" r="356" fill="#000000" fill-opacity="0.55"/>
+  <!-- Outer turntable platter -->
+  <circle cx="470" cy="500" r="358" fill="#1F1D2E" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- Vinyl record -->
+  <circle cx="470" cy="500" r="342" fill="url(#vinylDisc)"/>
+  <circle cx="470" cy="500" r="342" fill="url(#vinylSheen)"/>
+  <!-- Concentric grooves -->
+  <g stroke="#FFFFFF" stroke-opacity="0.055" fill="none">
+    <circle cx="470" cy="500" r="318" stroke-width="1"/>
+    <circle cx="470" cy="500" r="294" stroke-width="1"/>
+    <circle cx="470" cy="500" r="270" stroke-width="1"/>
+    <circle cx="470" cy="500" r="246" stroke-width="1"/>
+    <circle cx="470" cy="500" r="222" stroke-width="1"/>
+    <circle cx="470" cy="500" r="198" stroke-width="1"/>
+    <circle cx="470" cy="500" r="174" stroke-width="1"/>
+    <circle cx="470" cy="500" r="150" stroke-width="1"/>
+  </g>
+  <!-- Center artwork label -->
+  <circle cx="470" cy="500" r="106" fill="url(#label)"/>
+  <circle cx="470" cy="500" r="88" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="470" cy="500" r="16" fill="#09090F"/>
+  <!-- Minimalist tonearm -->
+  <circle cx="848" cy="240" r="56" fill="#232135" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <circle cx="848" cy="240" r="26" fill="#12111D"/>
+  <path d="M848 240L724 585L642 642" stroke="#D4D4D8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="614" y="630" width="44" height="24" rx="5" transform="rotate(-35 614 630)" fill="#F59E0B"/>
+  <!-- Ambient rim orbs -->
+  <circle cx="150" cy="180" r="110" fill="#7C3AED" fill-opacity="0.14"/>
+  <circle cx="860" cy="830" r="140" fill="#F59E0B" fill-opacity="0.12"/>
+</svg>

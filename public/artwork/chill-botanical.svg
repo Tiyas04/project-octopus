@@ -1,0 +1,38 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Playful sunlit botanical chill studio">
+  <defs>
+    <linearGradient id="chillBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5F0"/>
+      <stop offset="50%" stop-color="#F0FAF4"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="300" y1="120" x2="1150" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.4"/>
+      <stop offset="45%" stop-color="#A7F3D0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#chillBg)"/>
+  <!-- Soft floating pastel organic shapes -->
+  <circle cx="320" cy="240" r="240" fill="#FDE68A" fill-opacity="0.28"/>
+  <circle cx="1280" cy="620" r="280" fill="#C4B5FD" fill-opacity="0.24"/>
+  <circle cx="880" cy="220" r="210" fill="#99F6E4" fill-opacity="0.28"/>
+  <polygon points="360,0 760,0 1320,900 720,900" fill="url(#prism)"/>
+  <!-- Stylized botanical leaves left -->
+  <g>
+    <path d="M180 900C190 680 260 470 430 310" stroke="#2D6A4F" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="290" cy="520" rx="95" ry="44" transform="rotate(-38 290 520)" fill="#40916C"/>
+    <ellipse cx="215" cy="650" rx="85" ry="38" transform="rotate(24 215 650)" fill="#52B788"/>
+    <ellipse cx="385" cy="395" rx="76" ry="36" transform="rotate(-52 385 395)" fill="#74C69D"/>
+    <ellipse cx="345" cy="625" rx="72" ry="32" transform="rotate(14 345 625)" fill="#2D6A4F"/>
+  </g>
+  <!-- Ceramic iced matcha glass center-right -->
+  <rect x="940" y="390" width="160" height="245" rx="34" fill="#FFFFFF" fill-opacity="0.72" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="954" y="458" width="132" height="162" rx="22" fill="#86EFAC" fill-opacity="0.65"/>
+  <rect x="954" y="458" width="132" height="58" rx="18" fill="#FAF5FF" fill-opacity="0.8"/>
+  <rect x="980" y="480" width="38" height="38" rx="8" fill="#FFFFFF" fill-opacity="0.55" transform="rotate(12 980 480)"/>
+  <rect x="1028" y="494" width="34" height="34" rx="8" fill="#FFFFFF" fill-opacity="0.5" transform="rotate(-14 1028 494)"/>
+  <line x1="1042" y1="295" x2="1008" y2="575" stroke="#FB7185" stroke-width="11" stroke-linecap="round"/>
+  <!-- Cute coral cushion accent -->
+  <ellipse cx="640" cy="740" rx="170" ry="72" fill="#FCA5A5" fill-opacity="0.55"/>
+  <circle cx="1340" cy="240" r="64" fill="#FDBA74" fill-opacity="0.45"/>
+</svg>

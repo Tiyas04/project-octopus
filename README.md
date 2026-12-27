@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DAYSPACE — Personal Life OS
 
-## Getting Started
+> **Different activities. Different worlds. One DAYSPACE.**
 
-First, run the development server:
+A multi-world Next.js personal Life OS built directly from [PLAN.md](./PLAN.md). Every module has its own palette, typography, layout, and atmosphere while sharing one global navigation shell, REST API (`/api/v1/*`), Prisma schema, privacy boundary, and provider adapter layer.
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — it opens straight into the **DAYSPACE Command Centre** (`/home`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No external API keys are required to run right now: every provider falls back cleanly to local/demo mode until you paste credentials into `.env.local`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Configuration
 
-## Learn More
+All API keys and environment variables live in `.env.local` (gitignored). See `.env.example` for the complete template:
 
-To learn more about Next.js, take a look at the following resources:
+- **Clerk** (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`)
+- **Neon PostgreSQL + Prisma** (`DATABASE_URL`, `DIRECT_URL`) — schema at `prisma/schema.prisma`
+- **Cloudinary** (`NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`)
+- **Groq AI** (`GROQ_API_KEY`, `GROQ_MODEL`)
+- **Google Gemini** (`GEMINI_API_KEY`, `GEMINI_MODEL`)
+- **TMDB** (`TMDB_API_KEY`, `TMDB_READ_ACCESS_TOKEN`)
+- **Open Library** (`OPEN_LIBRARY_USER_AGENT`) — live without a key
+- **Jamendo** (`JAMENDO_CLIENT_ID`) & optional **Spotify** (`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+You can verify live vs demo provider readiness anytime inside the app at **`/settings`** or via `GET /api/v1/health`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Worlds Included
 
-## Deploy on Vercel
+| World | Route | Aesthetic |
+|---|---|---|
+| Command Centre | `/home` | Warm architectural gateway |
+| Planner | `/planner` | Swiss-editorial structured calendar |
+| Tasks & Projects | `/tasks` | Focused board & list workspace |
+| Growth Space | `/growth` | Energetic botanical habits & milestones |
+| Journal & Public Blog | `/journal` | Warm paper magazine (private & public separated) |
+| Memory Vault | `/memories` | Cinematic dark gallery & lightbox |
+| Entertainment Lounge | `/entertainment` | Dark streaming lounge (TMDB ready) |
+| Music Room | `/music` | Audiophile dusk vinyl player (Jamendo ready) |
+| Reading Room | `/reading` | Sunlit literary bookshelf (Open Library live) |
+| Chill Zone | `/chill` | Playful pastel mood-based activity studio |
+| Travel & Places | `/travel` | Alpine atlas itineraries & saved places |
+| Learning & Skills | `/learning` | Studio notebook & study logs |
+| Food & Recipes | `/food` | Editorial Mediterranean cookbook |
+| DAYSPACE AI | `/ai` | Aurora obsidian companion with human confirmations |
+| Settings & Keys | `/settings` | Privacy permissions & env provider status |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Custom Visual Assets
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Brand SVGs: `public/brand/dayspace-mark.svg`, `dayspace-wordmark.svg`, `dayspace-wordmark-dark.svg`
+- World Artwork SVGs: `public/artwork/*.svg` (10 layered vector illustrations)

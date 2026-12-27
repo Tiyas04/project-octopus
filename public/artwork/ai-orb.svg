@@ -1,0 +1,44 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Futuristic DAYSPACE AI aurora orb">
+  <defs>
+    <radialGradient id="aiBg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 450) scale(720 560)">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#060B18"/>
+      <stop offset="100%" stop-color="#02050C"/>
+    </radialGradient>
+    <radialGradient id="orbCore" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(560 400) scale(240)">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="28%" stop-color="#38BDF8"/>
+      <stop offset="62%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="ringA" x1="250" y1="540" x2="950" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 450) scale(390)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#aiBg)"/>
+  <circle cx="600" cy="450" r="390" fill="url(#halo)"/>
+  <!-- Fine orbital grid -->
+  <g stroke="#94A3B8" stroke-opacity="0.09" fill="none">
+    <circle cx="600" cy="450" r="320" stroke-dasharray="4 8"/>
+    <circle cx="600" cy="450" r="405"/>
+  </g>
+  <!-- Tilted aurora ring back -->
+  <ellipse cx="600" cy="450" rx="310" ry="96" transform="rotate(-18 600 450)" stroke="url(#ringA)" stroke-width="5" stroke-opacity="0.55"/>
+  <!-- Obsidian glass sphere -->
+  <circle cx="600" cy="450" r="186" fill="url(#orbCore)"/>
+  <circle cx="600" cy="450" r="186" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Second tilted caustic ring -->
+  <ellipse cx="600" cy="450" rx="260" ry="74" transform="rotate(22 600 450)" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="2.5"/>
+  <!-- Floating signal nodes -->
+  <circle cx="894" cy="356" r="8" fill="#FDE68A"/>
+  <circle cx="312" cy="542" r="6" fill="#2DD4BF"/>
+  <circle cx="818" cy="536" r="5" fill="#C4B5FD"/>
+  <circle cx="378" cy="348" r="4" fill="#38BDF8"/>
+</svg>

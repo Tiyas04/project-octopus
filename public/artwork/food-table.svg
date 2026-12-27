@@ -1,0 +1,50 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warm Mediterranean recipe table editorial">
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF3E4"/>
+      <stop offset="55%" stop-color="#F2E2C9"/>
+      <stop offset="100%" stop-color="#E5CCB0"/>
+    </linearGradient>
+    <filter id="plateSh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#784C2B" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#linen)"/>
+  <!-- Subtle terracotta linen runner -->
+  <rect x="0" y="340" width="1600" height="220" fill="#D97B59" fill-opacity="0.12"/>
+  <!-- Large ceramic pasta/salad bowl -->
+  <g filter="url(#plateSh)">
+    <circle cx="640" cy="450" r="265" fill="#FBF8F3"/>
+    <circle cx="640" cy="450" r="228" fill="#EFE8DC"/>
+    <!-- Roasted tomatoes & warm saffron broth -->
+    <circle cx="640" cy="450" r="196" fill="#E8A84C" fill-opacity="0.32"/>
+    <circle cx="560" cy="390" r="52" fill="#D64933"/>
+    <circle cx="710" cy="380" r="46" fill="#E05A3F"/>
+    <circle cx="660" cy="525" r="56" fill="#C93D2A"/>
+    <circle cx="535" cy="510" r="42" fill="#E56B45"/>
+    <circle cx="628" cy="444" r="34" fill="#FFFDF7"/>
+    <!-- Fresh basil leaves -->
+    <ellipse cx="640" cy="360" rx="34" ry="16" transform="rotate(-24 640 360)" fill="#4B7B47"/>
+    <ellipse cx="735" cy="470" rx="36" ry="16" transform="rotate(30 735 470)" fill="#3E6B3A"/>
+    <ellipse cx="555" cy="455" rx="30" ry="14" transform="rotate(-48 555 455)" fill="#588A52"/>
+    <ellipse cx="600" cy="560" rx="28" ry="13" transform="rotate(14 600 560)" fill="#477543"/>
+  </g>
+  <!-- Artisan sourdough loaf -->
+  <g filter="url(#plateSh)">
+    <ellipse cx="1170" cy="350" rx="180" ry="118" transform="rotate(-12 1170 350)" fill="#C68642"/>
+    <ellipse cx="1165" cy="342" rx="152" ry="94" transform="rotate(-12 1165 342)" fill="#D99B58"/>
+    <path d="M1070 330Q1150 285 1255 298" stroke="#F4D3A1" stroke-width="10" stroke-linecap="round"/>
+    <path d="M1085 372Q1165 335 1260 348" stroke="#F4D3A1" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- Olive oil ramekin -->
+  <g filter="url(#plateSh)">
+    <circle cx="1170" cy="635" r="88" fill="#FAF6F0"/>
+    <circle cx="1170" cy="635" r="64" fill="#B5B832"/>
+    <circle cx="1152" cy="616" r="16" fill="#E6E78C" fill-opacity="0.55"/>
+  </g>
+  <!-- Wooden spoon -->
+  <g transform="translate(220 500) rotate(-18)" filter="url(#plateSh)">
+    <rect x="-14" y="-120" width="28" height="360" rx="14" fill="#9C6A3E"/>
+    <ellipse cx="0" cy="-160" rx="56" ry="74" fill="#B07A4A"/>
+  </g>
+</svg>

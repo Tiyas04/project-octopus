@@ -1,0 +1,36 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Afternoon sunlight meadow memory">
+  <defs>
+    <linearGradient id="mSky" x1="600" y1="0" x2="600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8EC5DF"/>
+      <stop offset="60%" stop-color="#DCECF2"/>
+      <stop offset="100%" stop-color="#F7F0DB"/>
+    </linearGradient>
+    <linearGradient id="mField" x1="600" y1="450" x2="600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8C686"/>
+      <stop offset="55%" stop-color="#769F61"/>
+      <stop offset="100%" stop-color="#3F6B43"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#mSky)"/>
+  <circle cx="880" cy="180" r="88" fill="#FFFBEB" fill-opacity="0.88"/>
+  <ellipse cx="320" cy="210" rx="180" ry="38" fill="#FFFFFF" fill-opacity="0.72"/>
+  <ellipse cx="440" cy="236" rx="120" ry="26" fill="#FFFFFF" fill-opacity="0.58"/>
+  <!-- Rolling hills -->
+  <path d="M0 470C280 390 560 440 840 410C1010 392 1120 420 1200 445V900H0V470Z" fill="#B7CE9E"/>
+  <path d="M0 535C320 470 680 510 1200 470V900H0V535Z" fill="url(#mField)"/>
+  <!-- Wildflowers dots -->
+  <g>
+    <circle cx="220" cy="690" r="6" fill="#FFFBEB"/>
+    <circle cx="290" cy="725" r="5" fill="#FDE68A"/>
+    <circle cx="480" cy="660" r="7" fill="#FFFBEB"/>
+    <circle cx="560" cy="740" r="5" fill="#FDE68A"/>
+    <circle cx="770" cy="680" r="6" fill="#FFFBEB"/>
+    <circle cx="920" cy="715" r="7" fill="#FBCFE8"/>
+    <circle cx="1010" cy="650" r="5" fill="#FDE68A"/>
+  </g>
+  <!-- Lone tree silhouette -->
+  <rect x="334" y="395" width="16" height="90" rx="6" fill="#4A3F35"/>
+  <circle cx="342" cy="365" r="64" fill="#4F774B"/>
+  <circle cx="312" cy="382" r="42" fill="#5D8A57"/>
+  <circle cx="378" cy="380" r="38" fill="#446941"/>
+</svg>

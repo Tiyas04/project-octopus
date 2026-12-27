@@ -1,0 +1,77 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warm journal writing desk flat-lay">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7D8C3"/>
+      <stop offset="50%" stop-color="#D7C3A8"/>
+      <stop offset="100%" stop-color="#C4AB8B"/>
+    </linearGradient>
+    <linearGradient id="pageL" x1="420" y1="150" x2="800" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F2E9D8"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="800" y1="150" x2="1180" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF3E6"/>
+      <stop offset="100%" stop-color="#EDE1CC"/>
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="120" y1="0" x2="1220" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#5C442B" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wood)"/>
+  <!-- Subtle wood grain lines -->
+  <path d="M0 120H1600M0 300H1600M0 510H1600M0 730H1600" stroke="#9C7D5A" stroke-opacity="0.11" stroke-width="2"/>
+  <!-- Diagonal morning window shadow -->
+  <polygon points="0,0 760,0 380,900 0,900" fill="#7D5E3F" fill-opacity="0.09"/>
+  <polygon points="240,0 640,0 1320,900 760,900" fill="url(#sunBeam)"/>
+  <!-- Linen journal cover -->
+  <g filter="url(#softShadow)">
+    <rect x="380" y="138" width="840" height="624" rx="18" fill="#6F5B48"/>
+    <rect x="406" y="156" width="394" height="588" rx="8" fill="url(#pageL)"/>
+    <rect x="800" y="156" width="394" height="588" rx="8" fill="url(#pageR)"/>
+    <!-- Center spine shadow -->
+    <rect x="786" y="156" width="28" height="588" fill="#8C7358" fill-opacity="0.16"/>
+    <!-- Subtle ruled editorial lines -->
+    <g stroke="#B8A389" stroke-opacity="0.32" stroke-width="1.5">
+      <line x1="454" y1="242" x2="740" y2="242"/>
+      <line x1="454" y1="286" x2="740" y2="286"/>
+      <line x1="454" y1="330" x2="720" y2="330"/>
+      <line x1="454" y1="374" x2="740" y2="374"/>
+      <line x1="454" y1="418" x2="680" y2="418"/>
+      <line x1="454" y1="462" x2="740" y2="462"/>
+      <line x1="454" y1="506" x2="710" y2="506"/>
+      <line x1="848" y1="242" x2="1134" y2="242"/>
+      <line x1="848" y1="286" x2="1134" y2="286"/>
+      <line x1="848" y1="330" x2="1080" y2="330"/>
+      <line x1="848" y1="374" x2="1134" y2="374"/>
+      <line x1="848" y1="418" x2="1110" y2="418"/>
+    </g>
+    <!-- Silk ribbon bookmark -->
+    <path d="M800 156V786L786 770L772 786V156H800Z" fill="#9A4A3A"/>
+  </g>
+  <!-- Brass fountain pen -->
+  <g transform="translate(1070 480) rotate(-32)" filter="url(#softShadow)">
+    <rect x="-18" y="-190" width="22" height="310" rx="11" fill="#C79E53"/>
+    <rect x="-14" y="-182" width="6" height="294" rx="3" fill="#F2D794" fill-opacity="0.6"/>
+    <polygon points="-16,120 2,120 -7,168" fill="#2A2420"/>
+    <circle cx="-7" cy="144" r="2.2" fill="#E9CA81"/>
+  </g>
+  <!-- Ceramic coffee cup -->
+  <g filter="url(#softShadow)">
+    <circle cx="230" cy="280" r="102" fill="#EFE8DA"/>
+    <circle cx="230" cy="280" r="72" fill="#FAF5EA"/>
+    <circle cx="230" cy="280" r="59" fill="#5D3E2B"/>
+    <ellipse cx="216" cy="264" rx="28" ry="12" transform="rotate(-24 216 264)" fill="#8B6244" fill-opacity="0.5"/>
+    <rect x="318" y="266" width="38" height="26" rx="13" fill="#EFE8DA"/>
+  </g>
+  <!-- Dried eucalyptus branch -->
+  <path d="M1370 760C1355 610 1370 430 1440 240" stroke="#6F7659" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="1340" cy="610" rx="26" ry="38" transform="rotate(-28 1340 610)" fill="#8FA086" fill-opacity="0.82"/>
+  <ellipse cx="1408" cy="540" rx="24" ry="34" transform="rotate(34 1408 540)" fill="#9EB096" fill-opacity="0.82"/>
+  <ellipse cx="1352" cy="450" rx="22" ry="32" transform="rotate(-20 1352 450)" fill="#86987D" fill-opacity="0.82"/>
+  <ellipse cx="1426" cy="368" rx="20" ry="28" transform="rotate(28 1426 368)" fill="#A3B49B" fill-opacity="0.82"/>
+  <ellipse cx="1404" cy="288" rx="16" ry="24" transform="rotate(-14 1404 288)" fill="#94A78B" fill-opacity="0.82"/>
+</svg>

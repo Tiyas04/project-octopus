@@ -1,0 +1,92 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peaceful sunlit literary library">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5EFE4"/>
+      <stop offset="60%" stop-color="#E9DFCE"/>
+      <stop offset="100%" stop-color="#D8C9B1"/>
+    </linearGradient>
+    <linearGradient id="shelfWood" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B5639"/>
+      <stop offset="100%" stop-color="#4A3220"/>
+    </linearGradient>
+    <linearGradient id="lightShaft" x1="1200" y1="0" x2="360" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#FFFBEB" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <!-- Bookshelf backing -->
+  <rect x="80" y="70" width="960" height="750" rx="8" fill="url(#shelfWood)"/>
+  <rect x="108" y="98" width="904" height="694" fill="#3B2718"/>
+  <!-- Shelves -->
+  <g fill="#6A482F">
+    <rect x="108" y="256" width="904" height="22"/>
+    <rect x="108" y="432" width="904" height="22"/>
+    <rect x="108" y="608" width="904" height="22"/>
+  </g>
+  <!-- Curated book spines Row 1 -->
+  <g>
+    <rect x="136" y="138" width="38" height="118" rx="3" fill="#A65E46"/>
+    <rect x="178" y="122" width="44" height="134" rx="3" fill="#466365"/>
+    <rect x="226" y="148" width="34" height="108" rx="3" fill="#D5B88E"/>
+    <rect x="266" y="128" width="42" height="128" rx="3" fill="#2E3B4E"/>
+    <rect x="314" y="156" width="32" height="100" rx="3" fill="#7D8C71"/>
+    <rect x="352" y="134" width="48" height="122" rx="3" fill="#C28D64"/>
+    <rect x="440" y="144" width="36" height="112" rx="3" fill="#5D4954"/>
+    <rect x="480" y="126" width="42" height="130" rx="3" fill="#8B6F4E"/>
+    <rect x="526" y="138" width="44" height="118" rx="3" fill="#3F5A4A"/>
+    <rect x="574" y="154" width="34" height="102" rx="3" fill="#E1C9A6"/>
+    <rect x="614" y="128" width="40" height="128" rx="3" fill="#9A4E43"/>
+    <rect x="708" y="142" width="46" height="114" rx="3" fill="#4F5D75"/>
+    <rect x="758" y="124" width="38" height="132" rx="3" fill="#D6A77A"/>
+    <rect x="800" y="148" width="42" height="108" rx="3" fill="#6B705C"/>
+    <rect x="846" y="132" width="36" height="124" rx="3" fill="#8E5544"/>
+  </g>
+  <!-- Curated book spines Row 2 -->
+  <g>
+    <rect x="148" y="302" width="46" height="130" rx="3" fill="#526B5C"/>
+    <rect x="198" y="318" width="36" height="114" rx="3" fill="#DFC7A5"/>
+    <rect x="238" y="306" width="40" height="126" rx="3" fill="#8C4B42"/>
+    <rect x="312" y="320" width="44" height="112" rx="3" fill="#3A4F6B"/>
+    <rect x="360" y="296" width="38" height="136" rx="3" fill="#B5835A"/>
+    <rect x="404" y="316" width="42" height="116" rx="3" fill="#6D597A"/>
+    <rect x="498" y="304" width="48" height="128" rx="3" fill="#465D56"/>
+    <rect x="550" y="326" width="36" height="106" rx="3" fill="#C9A882"/>
+    <rect x="592" y="308" width="44" height="124" rx="3" fill="#A05A45"/>
+    <rect x="642" y="322" width="38" height="110" rx="3" fill="#2F3E46"/>
+    <rect x="742" y="304" width="42" height="128" rx="3" fill="#7D8C71"/>
+    <rect x="790" y="318" width="46" height="114" rx="3" fill="#BD8B62"/>
+    <rect x="842" y="300" width="40" height="132" rx="3" fill="#4A5B6C"/>
+    <rect x="886" y="324" width="38" height="108" rx="3" fill="#E3CEAE"/>
+  </g>
+  <!-- Curated book spines Row 3 -->
+  <g>
+    <rect x="140" y="486" width="40" height="122" rx="3" fill="#2E3B4E"/>
+    <rect x="184" y="476" width="44" height="132" rx="3" fill="#B67652"/>
+    <rect x="232" y="494" width="36" height="114" rx="3" fill="#6B7D65"/>
+    <rect x="330" y="482" width="48" height="126" rx="3" fill="#8C5248"/>
+    <rect x="382" y="498" width="34" height="110" rx="3" fill="#DFCAA8"/>
+    <rect x="422" y="478" width="42" height="130" rx="3" fill="#4D6673"/>
+    <rect x="524" y="490" width="46" height="118" rx="3" fill="#735F4B"/>
+    <rect x="576" y="474" width="40" height="134" rx="3" fill="#C49266"/>
+    <rect x="622" y="496" width="38" height="112" rx="3" fill="#3E544C"/>
+    <rect x="738" y="480" width="44" height="128" rx="3" fill="#5A4B59"/>
+    <rect x="786" y="494" width="42" height="114" rx="3" fill="#D5B68D"/>
+    <rect x="832" y="476" width="48" height="132" rx="3" fill="#435E5A"/>
+  </g>
+  <!-- Tall sunlit arched window right -->
+  <path d="M1140 240C1140 151.634 1211.63 80 1300 80C1388.37 80 1460 151.634 1460 240V760H1140V240Z" fill="#FFF9EA"/>
+  <line x1="1300" y1="80" x2="1300" y2="760" stroke="#D8C9B1" stroke-width="14"/>
+  <line x1="1140" y1="420" x2="1460" y2="420" stroke="#D8C9B1" stroke-width="14"/>
+  <!-- Soft golden afternoon shaft -->
+  <polygon points="1140,110 1460,110 860,900 180,900" fill="url(#lightShaft)"/>
+  <!-- Dust motes -->
+  <g fill="#FFFDF5" fill-opacity="0.72">
+    <circle cx="1060" cy="280" r="3"/>
+    <circle cx="960" cy="390" r="2.2"/>
+    <circle cx="840" cy="460" r="2.8"/>
+    <circle cx="1110" cy="440" r="2"/>
+    <circle cx="720" cy="590" r="2.5"/>
+    <circle cx="990" cy="610" r="3.2"/>
+  </g>
+</svg>
