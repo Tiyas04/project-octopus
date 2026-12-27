@@ -8,7 +8,7 @@ export async function POST(
 ) {
   const user = await getSessionUser();
   const { actionId } = await context.params;
-  const proposal = decideAIActionRepo(user.id, actionId, "reject");
+  const proposal = await decideAIActionRepo(user, actionId, "reject");
   if (!proposal) return NextResponse.json({ error: "Proposal not found" }, { status: 404 });
   return NextResponse.json({ proposal });
 }

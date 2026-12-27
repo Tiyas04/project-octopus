@@ -5,7 +5,7 @@ import { createHabitSchema } from "@/schemas/dayspace";
 
 export async function GET() {
   const user = await getSessionUser();
-  return NextResponse.json({ habits: getSnapshotForUser(user.id).habits });
+  return NextResponse.json({ habits: (await getSnapshotForUser(user)).habits });
 }
 
 export async function POST(req: Request) {
@@ -15,6 +15,6 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
-  const habit = createHabitRepo(user.id, parsed.data);
+  const habit = await createHabitRepo(user, parsed.data);
   return NextResponse.json({ habit }, { status: 201 });
 }

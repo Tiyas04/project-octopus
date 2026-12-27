@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { UserButton } from "@clerk/nextjs";
 import {
   Bell,
   Menu,
@@ -170,9 +171,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             isDark ? "bg-white/5" : "bg-slate-900/[0.035]"
           )}
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-600 text-xs font-bold text-white shadow-sm">
-            {(snapshot?.profile.displayName ?? "A").slice(0, 1)}
-          </div>
+          <UserButton />
           <div className="min-w-0 flex-1">
             <p
               className={cn(
@@ -180,7 +179,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 isDark ? "text-slate-100" : "text-slate-900"
               )}
             >
-              {snapshot?.profile.displayName ?? "Aarav"}
+              {snapshot?.profile.displayName || "Account"}
             </p>
             <p
               className={cn(
@@ -189,7 +188,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             >
               <ShieldCheck className="h-3 w-3" />
-              {isDemo ? "Private · Demo mode" : "Private · Live"}
+              {isDemo ? "Private" : "Private · Live"}
             </p>
           </div>
         </div>

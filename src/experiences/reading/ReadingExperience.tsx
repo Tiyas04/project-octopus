@@ -20,7 +20,7 @@ export function ReadingExperience() {
   const { snapshot, loading, refresh, toast } = useDayspace();
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<BookHit[]>([]);
-  const [sourceMode, setSourceMode] = useState<"live" | "demo" | null>(null);
+  const [sourceMode, setSourceMode] = useState<"live" | "unconfigured" | null>(null);
 
   if (loading || !snapshot) {
     return <div className="p-8 text-sm text-stone-600">Opening bookshelf...</div>;
@@ -30,7 +30,7 @@ export function ReadingExperience() {
     e.preventDefault();
     const res = await fetch(`/api/v1/reading/search?q=${encodeURIComponent(query)}`);
     if (res.ok) {
-      const data = (await res.json()) as { mode: "live" | "demo"; results: BookHit[] };
+      const data = (await res.json()) as { mode: "live" | "unconfigured"; results: BookHit[] };
       setHits(data.results);
       setSourceMode(data.mode);
     }

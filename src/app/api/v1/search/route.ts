@@ -6,7 +6,7 @@ export async function GET(req: Request) {
   const user = await getSessionUser();
   const { searchParams } = new URL(req.url);
   const q = (searchParams.get("q") ?? "").trim().toLowerCase();
-  const snap = getSnapshotForUser(user.id);
+  const snap = await getSnapshotForUser(user);
 
   if (!q) {
     return NextResponse.json({ query: "", results: [] });

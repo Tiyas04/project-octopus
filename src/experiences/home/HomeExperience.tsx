@@ -199,29 +199,35 @@ export function HomeExperience() {
             </Link>
           </div>
           <div className="space-y-2.5">
-            {todayTasks.slice(0, 4).map((task) => {
-              const done = task.status === "COMPLETED";
-              return (
-                <button
-                  key={task.id}
-                  onClick={() => toggleTask(task.id, done)}
-                  className="flex w-full items-start gap-3 rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-2.5 text-left transition hover:border-amber-200 hover:bg-amber-50/40"
-                >
-                  {done ? (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                  ) : (
-                    <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-slate-900">{task.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      {task.category} · {task.priority}
-                      {task.dueDate ? ` · Due ${formatShortDate(task.dueDate)}` : ""}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+            {todayTasks.length ? (
+              todayTasks.slice(0, 4).map((task) => {
+                const done = task.status === "COMPLETED";
+                return (
+                  <button
+                    key={task.id}
+                    onClick={() => toggleTask(task.id, done)}
+                    className="flex w-full items-start gap-3 rounded-xl border border-stone-100 bg-stone-50/70 px-3.5 py-2.5 text-left transition hover:border-amber-200 hover:bg-amber-50/40"
+                  >
+                    {done ? (
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    ) : (
+                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-slate-900">{task.title}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">
+                        {task.category} · {task.priority}
+                        {task.dueDate ? ` · Due ${formatShortDate(task.dueDate)}` : ""}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })
+            ) : (
+              <p className="rounded-xl border border-dashed border-stone-200 p-5 text-center text-xs text-slate-400">
+                No tasks yet — capture your first task above.
+              </p>
+            )}
           </div>
         </div>
 
@@ -237,24 +243,30 @@ export function HomeExperience() {
             </Link>
           </div>
           <div className="space-y-2.5">
-            {snapshot.events.slice(0, 4).map((evt) => (
-              <div
-                key={evt.id}
-                className="flex items-start gap-3 rounded-xl bg-stone-50/80 px-3.5 py-2.5"
-              >
-                <span
-                  className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: evt.colorHex }}
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-900">{evt.title}</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500 font-mono">
-                    <CalendarDays className="h-3 w-3" />
-                    {formatShortDate(evt.calendarDate)} · {formatTimeRange(evt.startAt, evt.endAt)}
-                  </p>
+            {snapshot.events.length ? (
+              snapshot.events.slice(0, 4).map((evt) => (
+                <div
+                  key={evt.id}
+                  className="flex items-start gap-3 rounded-xl bg-stone-50/80 px-3.5 py-2.5"
+                >
+                  <span
+                    className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: evt.colorHex }}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-slate-900">{evt.title}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500 font-mono">
+                      <CalendarDays className="h-3 w-3" />
+                      {formatShortDate(evt.calendarDate)} · {formatTimeRange(evt.startAt, evt.endAt)}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            ) : (
+              <p className="rounded-xl border border-dashed border-stone-200 p-5 text-center text-xs text-slate-400">
+                Your schedule is completely open.
+              </p>
+            )}
           </div>
         </div>
 
@@ -313,10 +325,10 @@ export function HomeExperience() {
               <span>{latestJournal?.mood}</span>
             </div>
             <h3 className="font-serif text-lg font-medium text-stone-900 group-hover:text-amber-900">
-              {latestJournal?.title}
+              {latestJournal?.title ?? "Write your first private entry"}
             </h3>
             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-stone-600">
-              {latestJournal?.excerpt}
+              {latestJournal?.excerpt ?? "Your private writing sanctuary starts completely empty and belongs only to you."}
             </p>
           </div>
         </Link>
@@ -372,11 +384,15 @@ export function HomeExperience() {
               {watchingNow?.status === "WATCHING" ? "Continue Watching" : "Watchlist Highlight"}
             </span>
             <div>
-              <h3 className="font-serif text-xl font-medium">{watchingNow?.title}</h3>
+              <h3 className="font-serif text-xl font-medium">
+                {watchingNow?.title ?? "Discover films & series"}
+              </h3>
               <p className="mt-1 text-xs text-slate-300">
-                {watchingNow?.type === "SERIES" && watchingNow.currentSeason
-                  ? `Season ${watchingNow.currentSeason} · Episode ${watchingNow.currentEpisode}`
-                  : `${watchingNow?.releaseYear} · ${watchingNow?.genres.join(", ")}`}
+                {watchingNow
+                  ? watchingNow.type === "SERIES" && watchingNow.currentSeason
+                    ? `Season ${watchingNow.currentSeason} · Episode ${watchingNow.currentEpisode}`
+                    : `${watchingNow.releaseYear} · ${watchingNow.genres.join(", ")}`
+                  : "Search live via TMDB to build your watchlist"}
               </p>
             </div>
           </div>

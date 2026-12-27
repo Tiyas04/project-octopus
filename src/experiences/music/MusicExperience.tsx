@@ -32,7 +32,7 @@ export function MusicExperience() {
   }
 
   const tracks = searchHits ?? snapshot.tracks;
-  const current = tracks[activeIdx] ?? snapshot.tracks[0];
+  const current = tracks[activeIdx] ?? snapshot.tracks[0] ?? null;
   const progressPct = current ? Math.min(100, Math.round((elapsed / current.durationSec) * 100)) : 0;
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -55,66 +55,82 @@ export function MusicExperience() {
               <img
                 src="/artwork/music-vinyl.svg"
                 alt="Vinyl record player"
-                className={`h-full w-full object-cover ${playing ? "animate-vinyl" : ""}`}
+                className={`h-full w-full object-cover ${playing && current ? "animate-vinyl" : ""}`}
               />
             </div>
           </div>
 
           <div className="md:col-span-7 space-y-5">
-            <div>
-              <span className="inline-flex rounded-full bg-violet-500/20 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-violet-200 ring-1 ring-violet-400/30">
-                {current.mood} · {current.genre}
-              </span>
-              <h1 className="mt-3 font-serif text-3xl sm:text-5xl font-medium text-white">
-                {current.title}
-              </h1>
-              <p className="mt-1 text-base text-slate-300">
-                {current.artist} — <span className="text-slate-400">{current.album}</span>
-              </p>
-            </div>
+            {current ? (
+              <>
+                <div>
+                  <span className="inline-flex rounded-full bg-violet-500/20 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-violet-200 ring-1 ring-violet-400/30">
+                    {current.mood} · {current.genre}
+                  </span>
+                  <h1 className="mt-3 font-serif text-3xl sm:text-5xl font-medium text-white">
+                    {current.title}
+                  </h1>
+                  <p className="mt-1 text-base text-slate-300">
+                    {current.artist} — <span className="text-slate-400">{current.album}</span>
+                  </p>
+                </div>
 
-            {/* Scrubber */}
-            <div className="space-y-2">
-              <div className="h-1.5 rounded-full bg-white/12 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 transition-all"
-                  style={{ width: `${progressPct}%` }}
-                />
-              </div>
-              <div className="flex justify-between font-mono text-[11px] text-slate-400">
-                <span>{formatSec(elapsed)}</span>
-                <span>{formatSec(current.durationSec)}</span>
-              </div>
-            </div>
+                {/* Scrubber */}
+                <div className="space-y-2">
+                  <div className="h-1.5 rounded-full bg-white/12 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 transition-all"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                  <div className="flex justify-between font-mono text-[11px] text-slate-400">
+                    <span>{formatSec(elapsed)}</span>
+                    <span>{formatSec(current.durationSec)}</span>
+                  </div>
+                </div>
 
-            {/* Controls */}
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => setActiveIdx((i) => (i - 1 + tracks.length) % tracks.length)}
-                className="rounded-full p-2.5 text-slate-300 hover:bg-white/10"
-                aria-label="Previous track"
-              >
-                <SkipBack className="h-5 w-5" />
-              </button>
-              <button
-                onClick={() => setPlaying((p) => !p)}
-                className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-slate-950 shadow-xl transition hover:scale-105"
-                aria-label={playing ? "Pause" : "Play"}
-              >
-                {playing ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6 ml-0.5" />}
-              </button>
-              <button
-                onClick={() => setActiveIdx((i) => (i + 1) % tracks.length)}
-                className="rounded-full p-2.5 text-slate-300 hover:bg-white/10"
-                aria-label="Next track"
-              >
-                <SkipForward className="h-5 w-5" />
-              </button>
-              <div className="ml-auto hidden sm:flex items-center gap-2 text-xs text-slate-400">
-                <Volume2 className="h-4 w-4" />
-                <span>Ambient preview · Jamendo & YouTube ready</span>
+                {/* Controls */}
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    onClick={() => setActiveIdx((i) => (i - 1 + tracks.length) % tracks.length)}
+                    className="rounded-full p-2.5 text-slate-300 hover:bg-white/10"
+                    aria-label="Previous track"
+                  >
+                    <SkipBack className="h-5 w-5" />
+                  </button>
+                  <button
+                    onClick={() => setPlaying((p) => !p)}
+                    className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-slate-950 shadow-xl transition hover:scale-105"
+                    aria-label={playing ? "Pause" : "Play"}
+                  >
+                    {playing ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6 ml-0.5" />}
+                  </button>
+                  <button
+                    onClick={() => setActiveIdx((i) => (i + 1) % tracks.length)}
+                    className="rounded-full p-2.5 text-slate-300 hover:bg-white/10"
+                    aria-label="Next track"
+                  >
+                    <SkipForward className="h-5 w-5" />
+                  </button>
+                  <div className="ml-auto hidden sm:flex items-center gap-2 text-xs text-slate-400">
+                    <Volume2 className="h-4 w-4" />
+                    <span>Live Jamendo search ready</span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="space-y-3">
+                <span className="inline-flex rounded-full bg-violet-500/20 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-violet-200">
+                  Music Room
+                </span>
+                <h1 className="font-serif text-3xl sm:text-4xl font-medium text-white">
+                  Search live music via Jamendo
+                </h1>
+                <p className="text-sm text-slate-300">
+                  Search below to discover real tracks from your connected Jamendo API.
+                </p>
               </div>
-            </div>
+            )}
           </div>
         </section>
 

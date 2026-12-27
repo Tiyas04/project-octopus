@@ -10,7 +10,7 @@ export async function POST(
   const { habitId } = await context.params;
   const body = (await req.json().catch(() => ({}))) as { date?: string };
   const dateStr = body.date || new Date().toISOString().slice(0, 10);
-  const habit = toggleHabitCheckInRepo(user.id, habitId, dateStr);
+  const habit = await toggleHabitCheckInRepo(user, habitId, dateStr);
   if (!habit) return NextResponse.json({ error: "Habit not found" }, { status: 404 });
   return NextResponse.json({ habit });
 }

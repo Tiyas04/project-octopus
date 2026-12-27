@@ -5,7 +5,7 @@ import { createEventSchema } from "@/schemas/dayspace";
 
 export async function GET() {
   const user = await getSessionUser();
-  return NextResponse.json({ events: getSnapshotForUser(user.id).events });
+  return NextResponse.json({ events: (await getSnapshotForUser(user)).events });
 }
 
 export async function POST(req: Request) {
@@ -15,6 +15,6 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
-  const event = createEventRepo(user.id, parsed.data);
+  const event = await createEventRepo(user, parsed.data);
   return NextResponse.json({ event }, { status: 201 });
 }

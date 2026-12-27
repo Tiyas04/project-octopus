@@ -4,7 +4,7 @@ import { addPhotoRepo, getSnapshotForUser, togglePhotoFavoriteRepo } from "@/ser
 
 export async function GET() {
   const user = await getSessionUser();
-  const snap = getSnapshotForUser(user.id);
+  const snap = await getSnapshotForUser(user);
   return NextResponse.json({ photos: snap.photos, albums: snap.albums });
 }
 
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   if (!body?.title) {
     return NextResponse.json({ error: "Title is required" }, { status: 400 });
   }
-  const photo = addPhotoRepo(user.id, {
+  const photo = await addPhotoRepo(user, {
     title: body.title,
     caption: body.caption ?? "",
     locationName: body.locationName ?? "Personal Archive",
@@ -36,7 +36,7 @@ export async function PATCH(req: Request) {
   if (!body?.photoId) {
     return NextResponse.json({ error: "photoId required" }, { status: 400 });
   }
-  const photo = togglePhotoFavoriteRepo(user.id, body.photoId);
+  const photo = await togglePhotoFavoriteRepo(user, body.photoId);
   if (!photo) return NextResponse.json({ error: "Photo not found" }, { status: 404 });
   return NextResponse.json({ photo });
 }

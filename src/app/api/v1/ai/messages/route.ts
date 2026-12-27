@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/server/auth/session";
-import { getOrCreateConversationRepo, getSnapshotForUser } from "@/server/db/store";
+import {
+  getOrCreateConversationRepo,
+  getSnapshotForUser,
+  saveConversationRepo,
+} from "@/server/db/store";
 import { createAIMessageSchema } from "@/schemas/dayspace";
 import { runAIOrchestrator } from "@/server/providers/ai";
 import { uid } from "@/lib/utils";
@@ -13,9 +17,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
 
-  const snap = getSnapshotForUser(user.id);
+  const snap = await getSnapshotForUser(user);
   const provider = parsed.data.provider ?? snap.profile.preferredAIProvider;
-  const conv = getOrCreateConversationRepo(parsed.data.conversationId, provider);
+  const conv = await getOrCreateConversationRepo(user, parsed.data.conversationId, provider);
 
   const userMsg = {
     id: uid("msg"),
@@ -45,6 +49,7 @@ export async function POST(req: Request) {
   };
   conv.messages.push(assistantMsg);
   conv.updatedAt = new Date().toISOString();
+  await saveConversationRepo(user);
 
   return NextResponse.json({
     conversation: conv,

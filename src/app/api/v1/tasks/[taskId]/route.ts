@@ -14,7 +14,7 @@ export async function PATCH(
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
-  const task = updateTaskRepo(user.id, taskId, parsed.data);
+  const task = await updateTaskRepo(user, taskId, parsed.data);
   if (!task) return NextResponse.json({ error: "Task not found" }, { status: 404 });
   return NextResponse.json({ task });
 }
@@ -25,7 +25,7 @@ export async function DELETE(
 ) {
   const user = await getSessionUser();
   const { taskId } = await context.params;
-  const removed = deleteTaskRepo(user.id, taskId);
+  const removed = await deleteTaskRepo(user, taskId);
   if (!removed) return NextResponse.json({ error: "Task not found" }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

@@ -12,7 +12,7 @@ export async function PATCH(
   if (!body.milestoneId) {
     return NextResponse.json({ error: "milestoneId is required" }, { status: 400 });
   }
-  const goal = toggleMilestoneRepo(user.id, goalId, body.milestoneId);
+  const goal = await toggleMilestoneRepo(user, goalId, body.milestoneId);
   if (!goal) return NextResponse.json({ error: "Goal or milestone not found" }, { status: 404 });
   return NextResponse.json({ goal });
 }

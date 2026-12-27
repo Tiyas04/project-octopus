@@ -30,7 +30,7 @@ export function DayspaceProvider({ children }: { children: React.ReactNode }) {
   const [providers, setProviders] = useState<ProviderStatus[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isDemo, setIsDemo] = useState(true);
+  const [isDemo, setIsDemo] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -45,6 +45,10 @@ export function DayspaceProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     try {
       const res = await fetch("/api/v1/snapshot", { cache: "no-store" });
+      if (res.status === 401) {
+        setLoading(false);
+        return;
+      }
       if (!res.ok) throw new Error("Failed to load workspace data");
       const data = (await res.json()) as {
         user: { isDemo: boolean };
@@ -53,7 +57,7 @@ export function DayspaceProvider({ children }: { children: React.ReactNode }) {
       };
       setSnapshot(data.snapshot);
       setProviders(data.providers);
-      setIsDemo(data.user.isDemo);
+      setIsDemo(Boolean(data.user.isDemo));
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load DAYSPACE");
@@ -67,6 +71,10 @@ export function DayspaceProvider({ children }: { children: React.ReactNode }) {
     const load = async () => {
       try {
         const res = await fetch("/api/v1/snapshot", { cache: "no-store" });
+        if (res.status === 401) {
+          if (active) setLoading(false);
+          return;
+        }
         if (!res.ok) throw new Error("Failed to load workspace data");
         const data = (await res.json()) as {
           user: { isDemo: boolean };
@@ -76,7 +84,7 @@ export function DayspaceProvider({ children }: { children: React.ReactNode }) {
         if (!active) return;
         setSnapshot(data.snapshot);
         setProviders(data.providers);
-        setIsDemo(data.user.isDemo);
+        setIsDemo(Boolean(data.user.isDemo));
         setError(null);
       } catch (err) {
         if (!active) return;

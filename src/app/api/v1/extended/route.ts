@@ -21,19 +21,19 @@ export async function POST(req: Request) {
   }
 
   if (body.kind === "chill_toggle" && body.id) {
-    const item = toggleChillSavedRepo(body.id);
+    const item = await toggleChillSavedRepo(user, body.id);
     return NextResponse.json({ item });
   }
   if (body.kind === "recipe_toggle" && body.id) {
-    const item = toggleRecipeSavedRepo(body.id);
+    const item = await toggleRecipeSavedRepo(user, body.id);
     return NextResponse.json({ item });
   }
   if (body.kind === "learning_log" && body.id && body.minutes) {
-    const item = logLearningMinutesRepo(user.id, body.id, body.minutes);
+    const item = await logLearningMinutesRepo(user, body.id, body.minutes);
     return NextResponse.json({ item });
   }
   if (body.kind === "trip_create" && body.trip) {
-    const trip = addTripRepo(user.id, body.trip);
+    const trip = await addTripRepo(user, body.trip);
     return NextResponse.json({ trip }, { status: 201 });
   }
 

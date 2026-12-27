@@ -4,11 +4,11 @@ import { getSnapshotForUser, markAllNotificationsReadRepo } from "@/server/db/st
 
 export async function GET() {
   const user = await getSessionUser();
-  return NextResponse.json({ notifications: getSnapshotForUser(user.id).notifications });
+  return NextResponse.json({ notifications: (await getSnapshotForUser(user)).notifications });
 }
 
 export async function POST() {
-  await getSessionUser();
-  markAllNotificationsReadRepo();
+  const user = await getSessionUser();
+  await markAllNotificationsReadRepo(user);
   return NextResponse.json({ ok: true });
 }

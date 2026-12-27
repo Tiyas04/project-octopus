@@ -1,10 +1,9 @@
-import { auth, isNeonAuthConfigured } from "@/lib/auth/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 
 /**
- * Auth Session Layer
- * Checks Neon Auth (Managed Better Auth) session first when configured.
- * Falls back cleanly to the local demo workspace owner for anonymous preview
- * browsing so every DAYSPACE world stays immediately interactive.
+ * Production Auth Session Layer (Clerk)
+ * No demo user fallback — every protected endpoint and server load requires
+ * a verified Clerk user session.
  */
 
 export interface SessionUser {
@@ -12,35 +11,45 @@ export interface SessionUser {
   clerkUserId: string;
   displayName: string;
   email: string;
-  isDemo: boolean;
+  handle: string;
+  isDemo: false;
 }
 
-export const DEMO_USER: SessionUser = {
-  id: "user_dayspace_owner",
-  clerkUserId: "demo_neon_owner",
-  displayName: "Aarav",
-  email: "aarav@dayspace.local",
-  isDemo: true,
-};
-
 export async function getSessionUser(): Promise<SessionUser> {
-  if (isNeonAuthConfigured()) {
-    try {
-      const { data: session } = await auth.getSession();
-      if (session?.user?.id) {
-        return {
-          id: session.user.id,
-          clerkUserId: session.user.id,
-          displayName: session.user.name || session.user.email?.split("@")[0] || "Member",
-          email: session.user.email || DEMO_USER.email,
-          isDemo: false,
-        };
-      }
-    } catch {
-      // Unauthenticated or outside request cookie context — fall back cleanly
-    }
+  const { userId } = await auth();
+  if (!userId) {
+    throw new UnauthorizedError("Authentication required");
   }
-  return DEMO_USER;
+  const user = await currentUser();
+  const primaryEmail =
+    user?.emailAddresses?.find((e) => e.id === user.primaryEmailAddressId)?.emailAddress ??
+    user?.emailAddresses?.[0]?.emailAddress ??
+    "";
+  const displayName =
+    user?.fullName?.trim() ||
+    user?.firstName?.trim() ||
+    user?.username?.trim() ||
+    (primaryEmail ? primaryEmail.split("@")[0] : "You");
+  const handle =
+    user?.username?.trim() ||
+    (primaryEmail ? primaryEmail.split("@")[0].replace(/[^a-zA-Z0-9_-]/g, "") : "member");
+
+  return {
+    id: userId,
+    clerkUserId: userId,
+    displayName,
+    email: primaryEmail,
+    handle,
+    isDemo: false,
+  };
+}
+
+export class UnauthorizedError extends Error {
+  status = 401;
+  constructor(message = "Unauthorized") {
+    super(message);
+    this.name = "UnauthorizedError";
+  }
 }
 
 export function assertOwnership(recordOwnerId: string, sessionUserId: string): boolean {

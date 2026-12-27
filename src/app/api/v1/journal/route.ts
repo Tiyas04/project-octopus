@@ -5,7 +5,7 @@ import { createJournalSchema } from "@/schemas/dayspace";
 
 export async function GET() {
   const user = await getSessionUser();
-  const snap = getSnapshotForUser(user.id);
+  const snap = await getSnapshotForUser(user);
   return NextResponse.json({ entries: snap.journal, blogPosts: snap.blogPosts });
 }
 
@@ -16,6 +16,6 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
-  const entry = createJournalRepo(user.id, parsed.data);
+  const entry = await createJournalRepo(user, parsed.data);
   return NextResponse.json({ entry }, { status: 201 });
 }

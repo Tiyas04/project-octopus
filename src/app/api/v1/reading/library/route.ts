@@ -5,7 +5,7 @@ import type { BookEntryDTO } from "@/types/dayspace";
 
 export async function GET() {
   const user = await getSessionUser();
-  return NextResponse.json({ books: getSnapshotForUser(user.id).books });
+  return NextResponse.json({ books: (await getSnapshotForUser(user)).books });
 }
 
 export async function POST(req: Request) {
@@ -16,6 +16,6 @@ export async function POST(req: Request) {
   if (!body || !body.title) {
     return NextResponse.json({ error: "Invalid book payload" }, { status: 400 });
   }
-  const book = addOrUpdateBookRepo(user.id, body);
+  const book = await addOrUpdateBookRepo(user, body);
   return NextResponse.json({ book }, { status: 201 });
 }

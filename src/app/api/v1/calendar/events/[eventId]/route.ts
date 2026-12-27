@@ -8,7 +8,7 @@ export async function DELETE(
 ) {
   const user = await getSessionUser();
   const { eventId } = await context.params;
-  const ok = deleteEventRepo(user.id, eventId);
+  const ok = await deleteEventRepo(user, eventId);
   if (!ok) return NextResponse.json({ error: "Event not found" }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

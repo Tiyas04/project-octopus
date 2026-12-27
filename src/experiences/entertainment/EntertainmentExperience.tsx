@@ -32,7 +32,7 @@ export function EntertainmentExperience() {
   const [filter, setFilter] = useState<"ALL" | WatchStatus>("ALL");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
-  const [searchMode, setSearchMode] = useState<"live" | "demo" | null>(null);
+  const [searchMode, setSearchMode] = useState<"live" | "unconfigured" | null>(null);
 
   if (loading || !snapshot) {
     return <div className="p-8 text-sm text-slate-400">Dimming lights...</div>;
@@ -45,7 +45,7 @@ export function EntertainmentExperience() {
     e.preventDefault();
     const res = await fetch(`/api/v1/entertainment/search?q=${encodeURIComponent(query)}`);
     if (res.ok) {
-      const data = (await res.json()) as { mode: "live" | "demo"; results: SearchItem[] };
+      const data = (await res.json()) as { mode: "live" | "unconfigured"; results: SearchItem[] };
       setResults(data.results);
       setSearchMode(data.mode);
     }
@@ -106,10 +106,10 @@ export function EntertainmentExperience() {
               Entertainment Lounge
             </span>
             <h1 className="mt-3 font-serif text-3xl sm:text-5xl font-medium">
-              {spotlight?.title ?? "Prestige Cinema"}
+              {spotlight?.title ?? "Entertainment Lounge"}
             </h1>
             <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-              {spotlight?.overview}
+              {spotlight?.overview ?? "Search movies and series live via TMDB to curate your personal watchlist."}
             </p>
             {spotlight && (
               <div className="mt-4 flex items-center gap-4 text-xs font-mono text-amber-300">
@@ -131,7 +131,7 @@ export function EntertainmentExperience() {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Discover movies & series (TMDB when configured, curated demo catalog otherwise)..."
+                placeholder="Search movies & series live via TMDB..."
                 className="w-full bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
               />
             </div>

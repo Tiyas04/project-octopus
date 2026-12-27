@@ -5,7 +5,7 @@ import type { WatchlistItemDTO } from "@/types/dayspace";
 
 export async function GET() {
   const user = await getSessionUser();
-  return NextResponse.json({ watchlist: getSnapshotForUser(user.id).watchlist });
+  return NextResponse.json({ watchlist: (await getSnapshotForUser(user)).watchlist });
 }
 
 export async function POST(req: Request) {
@@ -16,6 +16,6 @@ export async function POST(req: Request) {
   if (!body || !body.title) {
     return NextResponse.json({ error: "Invalid watchlist payload" }, { status: 400 });
   }
-  const entry = addOrUpdateWatchlistRepo(user.id, body);
+  const entry = await addOrUpdateWatchlistRepo(user, body);
   return NextResponse.json({ entry }, { status: 201 });
 }

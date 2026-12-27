@@ -5,6 +5,6 @@ import { getSnapshotForUser } from "@/server/db/store";
 export async function GET() {
   await connection();
   const user = await getSessionUser();
-  const snap = getSnapshotForUser(user.id);
+  const snap = await getSnapshotForUser(user);
   return NextResponse.json({ activities: snap.activities });
 }

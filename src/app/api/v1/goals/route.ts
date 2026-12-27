@@ -5,7 +5,7 @@ import { createGoalSchema } from "@/schemas/dayspace";
 
 export async function GET() {
   const user = await getSessionUser();
-  return NextResponse.json({ goals: getSnapshotForUser(user.id).goals });
+  return NextResponse.json({ goals: (await getSnapshotForUser(user)).goals });
 }
 
 export async function POST(req: Request) {
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
   }
-  const goal = createGoalRepo(user.id, {
+  const goal = await createGoalRepo(user, {
     ...parsed.data,
     targetDate: parsed.data.targetDate ?? null,
   });

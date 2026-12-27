@@ -1,11 +1,12 @@
-import { createSeedSnapshot } from "@/server/db/seed-data";
+import { createEmptySnapshot } from "@/server/db/seed-data";
 import { countWords, estimateReadingTime, uid } from "@/lib/utils";
 import {
   deleteTaskInPostgres,
+  loadSnapshotFromPostgres,
   syncSnapshotToPostgres,
   upsertTaskInPostgres,
 } from "@/server/db/pg-sync";
-import { DEMO_USER } from "@/server/auth/session";
+import type { SessionUser } from "@/server/auth/session";
 import type {
   AIActionProposalDTO,
   AIConversationDTO,
@@ -28,14 +29,54 @@ import type {
 } from "@/types/dayspace";
 
 declare global {
-  var __dayspaceStore: DayspaceSnapshot | undefined;
+  var __dayspaceUserStores: Map<string, DayspaceSnapshot> | undefined;
 }
 
-export function getStore(): DayspaceSnapshot {
-  if (!globalThis.__dayspaceStore) {
-    globalThis.__dayspaceStore = createSeedSnapshot();
+function getUserMap(): Map<string, DayspaceSnapshot> {
+  if (!globalThis.__dayspaceUserStores) {
+    globalThis.__dayspaceUserStores = new Map();
   }
-  return globalThis.__dayspaceStore;
+  return globalThis.__dayspaceUserStores;
+}
+
+export async function ensureUserStore(user: SessionUser): Promise<DayspaceSnapshot> {
+  const map = getUserMap();
+  const cached = map.get(user.id);
+  if (cached) return cached;
+
+  const persisted = await loadSnapshotFromPostgres(user.id);
+  if (persisted) {
+    // Keep profile identity synchronized with Clerk
+    persisted.profile = {
+      ...persisted.profile,
+      id: user.id,
+      displayName: persisted.profile.displayName || user.displayName,
+      email: user.email || persisted.profile.email,
+    };
+    map.set(user.id, persisted);
+    return persisted;
+  }
+
+  const fresh = createEmptySnapshot(user);
+  map.set(user.id, fresh);
+  await syncSnapshotToPostgres(user.id, fresh);
+  return fresh;
+}
+
+function getStore(userId: string): DayspaceSnapshot {
+  const existing = getUserMap().get(userId);
+  if (existing) return existing;
+  // Create a clean empty shell until hydrated
+  const shell = createEmptySnapshot({
+    id: userId,
+    clerkUserId: userId,
+    displayName: "You",
+    email: "",
+    handle: "member",
+    isDemo: false,
+  });
+  getUserMap().set(userId, shell);
+  return shell;
 }
 
 function logActivity(
@@ -56,47 +97,33 @@ function logActivity(
   }
 }
 
-export function getSnapshotForUser(userId: string): DayspaceSnapshot {
-  const s = getStore();
-  const effectiveId = s.tasks.some((t) => t.userId === userId) ? userId : DEMO_USER.id;
-  return {
-    ...s,
-    tasks: s.tasks.filter((t) => t.userId === effectiveId),
-    projects: s.projects.filter((p) => p.userId === effectiveId),
-    events: s.events.filter((e) => e.userId === effectiveId),
-    habits: s.habits.filter((h) => h.userId === effectiveId),
-    goals: s.goals.filter((g) => g.userId === effectiveId),
-    journal: s.journal.filter((j) => j.userId === effectiveId),
-    blogPosts: s.blogPosts.filter((b) => b.userId === effectiveId),
-    albums: s.albums.filter((a) => a.userId === effectiveId),
-    photos: s.photos.filter((p) => p.userId === effectiveId),
-    watchlist: s.watchlist.filter((w) => w.userId === effectiveId),
-    books: s.books.filter((b) => b.userId === effectiveId),
-    playlists: s.playlists.filter((p) => p.userId === effectiveId),
-    trips: s.trips.filter((t) => t.userId === effectiveId),
-    learningGoals: s.learningGoals.filter((l) => l.userId === effectiveId),
-  };
+export async function getSnapshotForUser(user: SessionUser): Promise<DayspaceSnapshot> {
+  return ensureUserStore(user);
 }
 
-export function setHydratedSnapshot(snapshot: DayspaceSnapshot): void {
-  globalThis.__dayspaceStore = snapshot;
-}
-
-export function updateProfileRepo(patch: Partial<UserProfileDTO>): UserProfileDTO {
-  const s = getStore();
-  s.profile = { ...s.profile, ...patch };
+export async function updateProfileRepo(
+  user: SessionUser,
+  patch: Partial<UserProfileDTO>
+): Promise<UserProfileDTO> {
+  const s = await ensureUserStore(user);
+  s.profile = { ...s.profile, ...patch, id: user.id };
+  await syncSnapshotToPostgres(user.id, s);
   return s.profile;
 }
 
-export function updatePrivacyRepo(patch: Partial<PrivacyPermissionDTO>): PrivacyPermissionDTO {
-  const s = getStore();
+export async function updatePrivacyRepo(
+  user: SessionUser,
+  patch: Partial<PrivacyPermissionDTO>
+): Promise<PrivacyPermissionDTO> {
+  const s = await ensureUserStore(user);
   s.privacy = { ...s.privacy, ...patch };
   logActivity(s, "ai", "PRIVACY_UPDATED", "Updated AI context & privacy permissions");
+  await syncSnapshotToPostgres(user.id, s);
   return s.privacy;
 }
 
-export function createTaskRepo(
-  userId: string,
+export async function createTaskRepo(
+  user: SessionUser,
   input: {
     title: string;
     description?: string;
@@ -108,12 +135,12 @@ export function createTaskRepo(
     dueDate?: string | null;
     subtasks?: string[];
   }
-): TaskDTO {
-  const s = getStore();
+): Promise<TaskDTO> {
+  const s = await ensureUserStore(user);
   const now = new Date().toISOString();
   const task: TaskDTO = {
     id: uid("task"),
-    userId,
+    userId: user.id,
     projectId: input.projectId ?? null,
     title: input.title,
     description: input.description,
@@ -133,18 +160,18 @@ export function createTaskRepo(
   };
   s.tasks.unshift(task);
   logActivity(s, "tasks", "TASK_CREATED", `Added task '${task.title}'`);
-  void upsertTaskInPostgres(task);
-  void syncSnapshotToPostgres(DEMO_USER.id, s);
+  await upsertTaskInPostgres(task);
+  await syncSnapshotToPostgres(user.id, s);
   return task;
 }
 
-export function updateTaskRepo(
-  userId: string,
+export async function updateTaskRepo(
+  user: SessionUser,
   taskId: string,
   patch: Partial<Omit<TaskDTO, "id" | "userId">>
-): TaskDTO | null {
-  const s = getStore();
-  const idx = s.tasks.findIndex((t) => t.id === taskId && t.userId === userId);
+): Promise<TaskDTO | null> {
+  const s = await ensureUserStore(user);
+  const idx = s.tasks.findIndex((t) => t.id === taskId && t.userId === user.id);
   if (idx === -1) return null;
   const prev = s.tasks[idx];
   const nextStatus = patch.status ?? prev.status;
@@ -163,23 +190,23 @@ export function updateTaskRepo(
   if (prev.status !== "COMPLETED" && nextStatus === "COMPLETED") {
     logActivity(s, "tasks", "TASK_COMPLETED", `Completed '${updated.title}'`);
   }
-  void upsertTaskInPostgres(updated);
-  void syncSnapshotToPostgres(DEMO_USER.id, s);
+  await upsertTaskInPostgres(updated);
+  await syncSnapshotToPostgres(user.id, s);
   return updated;
 }
 
-export function deleteTaskRepo(userId: string, taskId: string): boolean {
-  const s = getStore();
-  const idx = s.tasks.findIndex((t) => t.id === taskId && t.userId === userId);
+export async function deleteTaskRepo(user: SessionUser, taskId: string): Promise<boolean> {
+  const s = await ensureUserStore(user);
+  const idx = s.tasks.findIndex((t) => t.id === taskId && t.userId === user.id);
   if (idx === -1) return false;
   s.tasks.splice(idx, 1);
-  void deleteTaskInPostgres(userId, taskId);
-  void syncSnapshotToPostgres(DEMO_USER.id, s);
+  await deleteTaskInPostgres(user.id, taskId);
+  await syncSnapshotToPostgres(user.id, s);
   return true;
 }
 
-export function createEventRepo(
-  userId: string,
+export async function createEventRepo(
+  user: SessionUser,
   input: {
     title: string;
     description?: string;
@@ -191,11 +218,11 @@ export function createEventRepo(
     startTime: string;
     endTime: string;
   }
-): CalendarEventDTO {
-  const s = getStore();
+): Promise<CalendarEventDTO> {
+  const s = await ensureUserStore(user);
   const evt: CalendarEventDTO = {
     id: uid("evt"),
-    userId,
+    userId: user.id,
     title: input.title,
     description: input.description,
     location: input.location,
@@ -208,19 +235,21 @@ export function createEventRepo(
   };
   s.events.push(evt);
   logActivity(s, "planner", "EVENT_CREATED", `Scheduled '${evt.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
   return evt;
 }
 
-export function deleteEventRepo(userId: string, eventId: string): boolean {
-  const s = getStore();
-  const idx = s.events.findIndex((e) => e.id === eventId && e.userId === userId);
+export async function deleteEventRepo(user: SessionUser, eventId: string): Promise<boolean> {
+  const s = await ensureUserStore(user);
+  const idx = s.events.findIndex((e) => e.id === eventId && e.userId === user.id);
   if (idx === -1) return false;
   s.events.splice(idx, 1);
+  await syncSnapshotToPostgres(user.id, s);
   return true;
 }
 
-export function createHabitRepo(
-  userId: string,
+export async function createHabitRepo(
+  user: SessionUser,
   input: {
     title: string;
     description: string;
@@ -228,11 +257,11 @@ export function createHabitRepo(
     frequency: "DAILY" | "WEEKLY";
     targetCount: number;
   }
-): HabitDTO {
-  const s = getStore();
+): Promise<HabitDTO> {
+  const s = await ensureUserStore(user);
   const habit: HabitDTO = {
     id: uid("hab"),
-    userId,
+    userId: user.id,
     title: input.title,
     description: input.description,
     colorHex: input.colorHex,
@@ -245,16 +274,17 @@ export function createHabitRepo(
   };
   s.habits.push(habit);
   logActivity(s, "growth", "HABIT_CREATED", `Created habit '${habit.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
   return habit;
 }
 
-export function toggleHabitCheckInRepo(
-  userId: string,
+export async function toggleHabitCheckInRepo(
+  user: SessionUser,
   habitId: string,
   dateStr: string
-): HabitDTO | null {
-  const s = getStore();
-  const habit = s.habits.find((h) => h.id === habitId && h.userId === userId);
+): Promise<HabitDTO | null> {
+  const s = await ensureUserStore(user);
+  const habit = s.habits.find((h) => h.id === habitId && h.userId === user.id);
   if (!habit) return null;
   const exists = habit.completedDates.includes(dateStr);
   if (exists) {
@@ -265,11 +295,12 @@ export function toggleHabitCheckInRepo(
     habit.streak += 1;
     logActivity(s, "growth", "HABIT_CHECKIN", `Checked in '${habit.title}'`);
   }
+  await syncSnapshotToPostgres(user.id, s);
   return habit;
 }
 
-export function createGoalRepo(
-  userId: string,
+export async function createGoalRepo(
+  user: SessionUser,
   input: {
     title: string;
     description: string;
@@ -278,11 +309,11 @@ export function createGoalRepo(
     targetDate: string | null;
     milestones: string[];
   }
-): GoalDTO {
-  const s = getStore();
+): Promise<GoalDTO> {
+  const s = await ensureUserStore(user);
   const goal: GoalDTO = {
     id: uid("goal"),
-    userId,
+    userId: user.id,
     title: input.title,
     description: input.description,
     category: input.category,
@@ -298,16 +329,17 @@ export function createGoalRepo(
   };
   s.goals.unshift(goal);
   logActivity(s, "growth", "GOAL_CREATED", `Set goal '${goal.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
   return goal;
 }
 
-export function toggleMilestoneRepo(
-  userId: string,
+export async function toggleMilestoneRepo(
+  user: SessionUser,
   goalId: string,
   milestoneId: string
-): GoalDTO | null {
-  const s = getStore();
-  const goal = s.goals.find((g) => g.id === goalId && g.userId === userId);
+): Promise<GoalDTO | null> {
+  const s = await ensureUserStore(user);
+  const goal = s.goals.find((g) => g.id === goalId && g.userId === user.id);
   if (!goal) return null;
   const m = goal.milestones.find((item) => item.id === milestoneId);
   if (!m) return null;
@@ -317,11 +349,12 @@ export function toggleMilestoneRepo(
     ? Math.round((doneCount / goal.milestones.length) * 100)
     : 0;
   goal.completed = goal.progressPct === 100;
+  await syncSnapshotToPostgres(user.id, s);
   return goal;
 }
 
-export function createJournalRepo(
-  userId: string,
+export async function createJournalRepo(
+  user: SessionUser,
   input: {
     title: string;
     content: string;
@@ -331,14 +364,14 @@ export function createJournalRepo(
     isDraft: boolean;
     linkedContext?: string;
   }
-): JournalEntryDTO {
-  const s = getStore();
+): Promise<JournalEntryDTO> {
+  const s = await ensureUserStore(user);
   const now = new Date().toISOString();
   const excerpt =
     input.content.length > 120 ? `${input.content.slice(0, 118).trim()}...` : input.content;
   const entry: JournalEntryDTO = {
     id: uid("jrn"),
-    userId,
+    userId: user.id,
     title: input.title,
     content: input.content,
     excerpt,
@@ -353,29 +386,31 @@ export function createJournalRepo(
   };
   s.journal.unshift(entry);
   logActivity(s, "journal", "ENTRY_SAVED", `Wrote journal entry '${entry.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
   return entry;
 }
 
-export function deleteJournalRepo(userId: string, entryId: string): boolean {
-  const s = getStore();
-  const idx = s.journal.findIndex((j) => j.id === entryId && j.userId === userId);
+export async function deleteJournalRepo(user: SessionUser, entryId: string): Promise<boolean> {
+  const s = await ensureUserStore(user);
+  const idx = s.journal.findIndex((j) => j.id === entryId && j.userId === user.id);
   if (idx === -1) return false;
   s.journal.splice(idx, 1);
+  await syncSnapshotToPostgres(user.id, s);
   return true;
 }
 
-export function createBlogPostRepo(
-  userId: string,
+export async function createBlogPostRepo(
+  user: SessionUser,
   input: { title: string; content: string; category: string; status: BlogPostDTO["status"] }
-): BlogPostDTO {
-  const s = getStore();
+): Promise<BlogPostDTO> {
+  const s = await ensureUserStore(user);
   const slug = input.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
   const post: BlogPostDTO = {
     id: uid("blog"),
-    userId,
+    userId: user.id,
     slug: `${slug}-${Date.now().toString(36).slice(-4)}`,
     title: input.title,
     excerpt: input.content.slice(0, 140),
@@ -388,26 +423,31 @@ export function createBlogPostRepo(
     publishedAt: input.status === "PUBLISHED" ? new Date().toISOString() : null,
   };
   s.blogPosts.unshift(post);
+  await syncSnapshotToPostgres(user.id, s);
   return post;
 }
 
-export function togglePhotoFavoriteRepo(userId: string, photoId: string): MemoryPhotoDTO | null {
-  const s = getStore();
-  const p = s.photos.find((item) => item.id === photoId && item.userId === userId);
+export async function togglePhotoFavoriteRepo(
+  user: SessionUser,
+  photoId: string
+): Promise<MemoryPhotoDTO | null> {
+  const s = await ensureUserStore(user);
+  const p = s.photos.find((item) => item.id === photoId && item.userId === user.id);
   if (!p) return null;
   p.isFavorite = !p.isFavorite;
+  await syncSnapshotToPostgres(user.id, s);
   return p;
 }
 
-export function addPhotoRepo(
-  userId: string,
+export async function addPhotoRepo(
+  user: SessionUser,
   input: { title: string; caption: string; locationName: string; imageUrl: string; tags: string[] }
-): MemoryPhotoDTO {
-  const s = getStore();
+): Promise<MemoryPhotoDTO> {
+  const s = await ensureUserStore(user);
   const takenAt = new Date().toISOString().slice(0, 10);
   const photo: MemoryPhotoDTO = {
     id: uid("ph"),
-    userId,
+    userId: user.id,
     albumId: null,
     title: input.title,
     caption: input.caption,
@@ -421,118 +461,147 @@ export function addPhotoRepo(
   };
   s.photos.unshift(photo);
   logActivity(s, "memories", "PHOTO_ADDED", `Added memory '${photo.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
   return photo;
 }
 
-export function addOrUpdateWatchlistRepo(
-  userId: string,
+export async function addOrUpdateWatchlistRepo(
+  user: SessionUser,
   item: Omit<WatchlistItemDTO, "id" | "userId" | "updatedAt"> & { id?: string }
-): WatchlistItemDTO {
-  const s = getStore();
+): Promise<WatchlistItemDTO> {
+  const s = await ensureUserStore(user);
   const now = new Date().toISOString();
   if (item.id) {
-    const idx = s.watchlist.findIndex((w) => w.id === item.id && w.userId === userId);
+    const idx = s.watchlist.findIndex((w) => w.id === item.id && w.userId === user.id);
     if (idx !== -1) {
       s.watchlist[idx] = { ...s.watchlist[idx], ...item, updatedAt: now };
+      await syncSnapshotToPostgres(user.id, s);
       return s.watchlist[idx];
     }
   }
   const existing = s.watchlist.find(
-    (w) => w.userId === userId && w.externalId === item.externalId
+    (w) => w.userId === user.id && w.externalId === item.externalId
   );
   if (existing) {
     Object.assign(existing, item, { updatedAt: now });
+    await syncSnapshotToPostgres(user.id, s);
     return existing;
   }
   const created: WatchlistItemDTO = {
     ...item,
     id: uid("wm"),
-    userId,
+    userId: user.id,
     updatedAt: now,
   };
   s.watchlist.unshift(created);
   logActivity(s, "entertainment", "WATCHLIST_SAVED", `Saved '${created.title}' to Watchlist`);
+  await syncSnapshotToPostgres(user.id, s);
   return created;
 }
 
-export function addOrUpdateBookRepo(
-  userId: string,
+export async function addOrUpdateBookRepo(
+  user: SessionUser,
   item: Omit<BookEntryDTO, "id" | "userId" | "updatedAt"> & { id?: string }
-): BookEntryDTO {
-  const s = getStore();
+): Promise<BookEntryDTO> {
+  const s = await ensureUserStore(user);
   const now = new Date().toISOString();
   if (item.id) {
-    const idx = s.books.findIndex((b) => b.id === item.id && b.userId === userId);
+    const idx = s.books.findIndex((b) => b.id === item.id && b.userId === user.id);
     if (idx !== -1) {
       s.books[idx] = { ...s.books[idx], ...item, updatedAt: now };
+      await syncSnapshotToPostgres(user.id, s);
       return s.books[idx];
     }
   }
-  const created: BookEntryDTO = { ...item, id: uid("bk"), userId, updatedAt: now };
+  const created: BookEntryDTO = { ...item, id: uid("bk"), userId: user.id, updatedAt: now };
   s.books.unshift(created);
   logActivity(s, "reading", "BOOK_SAVED", `Added '${created.title}' to bookshelf`);
+  await syncSnapshotToPostgres(user.id, s);
   return created;
 }
 
-export function toggleChillSavedRepo(activityId: string): ChillActivityDTO | null {
-  const s = getStore();
+export async function toggleChillSavedRepo(
+  user: SessionUser,
+  activityId: string
+): Promise<ChillActivityDTO | null> {
+  const s = await ensureUserStore(user);
   const act = s.chillActivities.find((c) => c.id === activityId);
   if (!act) return null;
   act.saved = !act.saved;
+  await syncSnapshotToPostgres(user.id, s);
   return act;
 }
 
-export function addTripRepo(
-  userId: string,
+export async function addChillActivityRepo(
+  user: SessionUser,
+  input: Omit<ChillActivityDTO, "id" | "saved">
+): Promise<ChillActivityDTO> {
+  const s = await ensureUserStore(user);
+  const act: ChillActivityDTO = { id: uid("ch"), ...input, saved: true };
+  s.chillActivities.unshift(act);
+  await syncSnapshotToPostgres(user.id, s);
+  return act;
+}
+
+export async function addTripRepo(
+  user: SessionUser,
   input: { title: string; destination: string; startDate: string; endDate: string; notes: string }
-): TripDTO {
-  const s = getStore();
+): Promise<TripDTO> {
+  const s = await ensureUserStore(user);
   const trip: TripDTO = {
     id: uid("trip"),
-    userId,
+    userId: user.id,
     ...input,
     coverUrl: "/artwork/travel-alps.svg",
     items: [],
   };
   s.trips.unshift(trip);
   logActivity(s, "travel", "TRIP_CREATED", `Planned trip '${trip.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
   return trip;
 }
 
-export function logLearningMinutesRepo(
-  userId: string,
+export async function logLearningMinutesRepo(
+  user: SessionUser,
   goalId: string,
   minutes: number
-): LearningGoalDTO | null {
-  const s = getStore();
-  const goal = s.learningGoals.find((g) => g.id === goalId && g.userId === userId);
+): Promise<LearningGoalDTO | null> {
+  const s = await ensureUserStore(user);
+  const goal = s.learningGoals.find((g) => g.id === goalId && g.userId === user.id);
   if (!goal) return null;
   goal.loggedHours = Math.round((goal.loggedHours + minutes / 60) * 10) / 10;
   goal.progressPct = Math.min(100, Math.round((goal.loggedHours / goal.targetHours) * 100));
   logActivity(s, "learning", "STUDY_LOGGED", `Studied ${minutes}m on '${goal.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
   return goal;
 }
 
-export function toggleRecipeSavedRepo(recipeId: string): RecipeDTO | null {
-  const s = getStore();
+export async function toggleRecipeSavedRepo(
+  user: SessionUser,
+  recipeId: string
+): Promise<RecipeDTO | null> {
+  const s = await ensureUserStore(user);
   const rec = s.recipes.find((r) => r.id === recipeId);
   if (!rec) return null;
   rec.saved = !rec.saved;
+  await syncSnapshotToPostgres(user.id, s);
   return rec;
 }
 
-export function markAllNotificationsReadRepo(): void {
-  const s = getStore();
+export async function markAllNotificationsReadRepo(user: SessionUser): Promise<void> {
+  const s = await ensureUserStore(user);
   s.notifications.forEach((n) => {
     n.read = true;
   });
+  await syncSnapshotToPostgres(user.id, s);
 }
 
-export function getOrCreateConversationRepo(
+export async function getOrCreateConversationRepo(
+  user: SessionUser,
   conversationId?: string,
   provider: "groq" | "gemini" = "groq"
-): AIConversationDTO {
-  const s = getStore();
+): Promise<AIConversationDTO> {
+  const s = await ensureUserStore(user);
   if (conversationId) {
     const existing = s.conversations.find((c) => c.id === conversationId);
     if (existing) return existing;
@@ -545,15 +614,21 @@ export function getOrCreateConversationRepo(
     updatedAt: new Date().toISOString(),
   };
   s.conversations.unshift(conv);
+  await syncSnapshotToPostgres(user.id, s);
   return conv;
 }
 
-export function decideAIActionRepo(
-  userId: string,
+export async function saveConversationRepo(user: SessionUser): Promise<void> {
+  const s = getStore(user.id);
+  await syncSnapshotToPostgres(user.id, s);
+}
+
+export async function decideAIActionRepo(
+  user: SessionUser,
   actionId: string,
   decision: "confirm" | "reject"
-): AIActionProposalDTO | null {
-  const s = getStore();
+): Promise<AIActionProposalDTO | null> {
+  const s = await ensureUserStore(user);
   for (const conv of s.conversations) {
     for (const msg of conv.messages) {
       const proposal = msg.proposals?.find((p) => p.id === actionId);
@@ -561,19 +636,19 @@ export function decideAIActionRepo(
       if (proposal.status !== "PENDING") return proposal;
       if (decision === "reject") {
         proposal.status = "REJECTED";
+        await syncSnapshotToPostgres(user.id, s);
         return proposal;
       }
-      // Execute safely via domain repository services
       proposal.status = "CONFIRMED";
       if (proposal.actionType === "CREATE_TASK") {
-        createTaskRepo(userId, {
+        await createTaskRepo(user, {
           title: String(proposal.payload.title ?? "New task"),
           priority: (proposal.payload.priority as TaskDTO["priority"]) ?? "MEDIUM",
           category: String(proposal.payload.category ?? "Personal"),
           dueDate: (proposal.payload.dueDate as string | null) ?? null,
         });
       } else if (proposal.actionType === "CREATE_EVENT") {
-        createEventRepo(userId, {
+        await createEventRepo(user, {
           title: String(proposal.payload.title ?? "Focus block"),
           category: String(proposal.payload.category ?? "Focus"),
           colorHex: String(proposal.payload.colorHex ?? "#0F766E"),
@@ -583,7 +658,7 @@ export function decideAIActionRepo(
           endTime: String(proposal.payload.endTime ?? "16:00"),
         });
       } else if (proposal.actionType === "CREATE_HABIT") {
-        createHabitRepo(userId, {
+        await createHabitRepo(user, {
           title: String(proposal.payload.title ?? "Daily habit"),
           description: String(proposal.payload.description ?? ""),
           colorHex: "#10B981",
@@ -591,8 +666,13 @@ export function decideAIActionRepo(
           targetCount: 1,
         });
       }
+      await syncSnapshotToPostgres(user.id, s);
       return proposal;
     }
   }
   return null;
+}
+
+export function getCachedTracks(userId: string) {
+  return getStore(userId).tracks;
 }
