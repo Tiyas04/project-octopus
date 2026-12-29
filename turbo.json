@@ -1,0 +1,57 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalEnv": [
+    "NODE_ENV",
+    "DAYSPACE_RUNTIME_MODE",
+    "DATABASE_URL",
+    "DATABASE_URL_UNPOOLED",
+    "CLERK_SECRET_KEY",
+    "CLERK_API_VERSION",
+    "CLERK_FRONTEND_API_URL",
+    "CLERK_BACKEND_API_URL",
+    "CLERK_JWKS_URL",
+    "CLOUDINARY_API_KEY",
+    "CLOUDINARY_API_SECRET",
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_ENDPOINT_URL_S3",
+    "AWS_REGION",
+    "GROQ_API_KEY",
+    "GROQ_MODEL",
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "NEON_AI_GATEWAY_BASE_URL",
+    "NEON_AI_GATEWAY_TOKEN",
+    "NEON_BRANCH_ID",
+    "NEON_FUNCTION_HOST_SUFFIX",
+    "NEON_REALTIME_URL",
+    "NEON_REALTIME_SECRET",
+    "TMDB_READ_ACCESS_TOKEN",
+    "TMDB_API_KEY",
+    "OPEN_LIBRARY_USER_AGENT",
+    "JAMENDO_CLIENT_ID",
+    "SPOTIFY_CLIENT_ID",
+    "SPOTIFY_CLIENT_SECRET"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "start": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
