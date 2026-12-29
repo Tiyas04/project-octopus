@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
 const isPublicRoute = createRouteMatcher([
@@ -15,10 +16,42 @@ function readRuntimeEnv(name: string): string | undefined {
   return val && val.length > 0 ? val : undefined;
 }
 
+function getAllowedOrigin(origin: string | null): string | null {
+  if (!origin) return null;
+  const appUrl = readRuntimeEnv("NEXT_PUBLIC_APP_URL");
+  if (
+    origin.startsWith("http://localhost:") ||
+    origin.startsWith("http://127.0.0.1:") ||
+    (appUrl && origin === appUrl.replace(/\/+$/, ""))
+  ) {
+    return origin;
+  }
+  return null;
+}
+
+function attachCorsHeaders(res: NextResponse, origin: string) {
+  res.headers.set("Access-Control-Allow-Origin", origin);
+  res.headers.set("Access-Control-Allow-Credentials", "true");
+  res.headers.set("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,DELETE,OPTIONS");
+  res.headers.set("Access-Control-Allow-Headers", "Authorization, Content-Type");
+  return res;
+}
+
 export default clerkMiddleware(
   async (auth, request) => {
+    const isApi = request.nextUrl.pathname.startsWith("/api/v1/");
+    const allowedOrigin = isApi ? getAllowedOrigin(request.headers.get("origin")) : null;
+
+    if (isApi && request.method === "OPTIONS" && allowedOrigin) {
+      return attachCorsHeaders(new NextResponse(null, { status: 204 }), allowedOrigin);
+    }
+
     if (!isPublicRoute(request)) {
       await auth.protect();
+    }
+
+    if (allowedOrigin) {
+      return attachCorsHeaders(NextResponse.next(), allowedOrigin);
     }
   },
   () => ({

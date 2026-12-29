@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "DAYSPACE",
+    "slug": "dayspace",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "dayspace",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#D2CFC7",
+    "splash": {
+      "backgroundColor": "#131417",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.dayspace.mobile"
+    },
+    "android": {
+      "package": "app.dayspace.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#131417"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -22,8 +22,10 @@ import type {
   MemoryPhotoDTO,
   PrivacyPermissionDTO,
   RecipeDTO,
+  SavedPlaceDTO,
   TaskDTO,
   TripDTO,
+  TripItemDTO,
   UserProfileDTO,
   WatchlistItemDTO,
 } from "@/types/dayspace";
@@ -561,6 +563,112 @@ export async function addTripRepo(
   return trip;
 }
 
+export async function updateTripRepo(
+  user: SessionUser,
+  tripId: string,
+  patch: Partial<Pick<TripDTO, "title" | "destination" | "startDate" | "endDate" | "notes">>
+): Promise<TripDTO | null> {
+  const s = await ensureUserStore(user);
+  const trip = s.trips.find((t) => t.id === tripId && t.userId === user.id);
+  if (!trip) return null;
+  if (patch.title !== undefined) trip.title = patch.title;
+  if (patch.destination !== undefined) trip.destination = patch.destination;
+  if (patch.startDate !== undefined) trip.startDate = patch.startDate;
+  if (patch.endDate !== undefined) trip.endDate = patch.endDate;
+  if (patch.notes !== undefined) trip.notes = patch.notes;
+  logActivity(s, "travel", "TRIP_UPDATED", `Updated trip '${trip.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
+  return trip;
+}
+
+export async function deleteTripRepo(user: SessionUser, tripId: string): Promise<boolean> {
+  const s = await ensureUserStore(user);
+  const idx = s.trips.findIndex((t) => t.id === tripId && t.userId === user.id);
+  if (idx === -1) return false;
+  const [removed] = s.trips.splice(idx, 1);
+  logActivity(s, "travel", "TRIP_DELETED", `Removed trip '${removed.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
+  return true;
+}
+
+export async function addTripItemRepo(
+  user: SessionUser,
+  tripId: string,
+  input: Omit<TripItemDTO, "id">
+): Promise<TripDTO | null> {
+  const s = await ensureUserStore(user);
+  const trip = s.trips.find((t) => t.id === tripId && t.userId === user.id);
+  if (!trip) return null;
+  trip.items.push({
+    id: uid("ti"),
+    dayNumber: Math.max(1, Number(input.dayNumber) || 1),
+    title: input.title,
+    location: input.location || "",
+    notes: input.notes || "",
+    ...(typeof input.expense === "number" && !Number.isNaN(input.expense)
+      ? { expense: input.expense }
+      : {}),
+  });
+  trip.items.sort((a, b) => a.dayNumber - b.dayNumber);
+  logActivity(s, "travel", "TRIP_STOP_ADDED", `Added stop '${input.title}' to '${trip.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
+  return trip;
+}
+
+export async function deleteTripItemRepo(
+  user: SessionUser,
+  tripId: string,
+  itemId: string
+): Promise<TripDTO | null> {
+  const s = await ensureUserStore(user);
+  const trip = s.trips.find((t) => t.id === tripId && t.userId === user.id);
+  if (!trip) return null;
+  trip.items = trip.items.filter((i) => i.id !== itemId);
+  await syncSnapshotToPostgres(user.id, s);
+  return trip;
+}
+
+export async function addSavedPlaceRepo(
+  user: SessionUser,
+  input: Omit<SavedPlaceDTO, "id" | "coordinates"> & { coordinates?: { lat: number; lng: number } }
+): Promise<SavedPlaceDTO> {
+  const s = await ensureUserStore(user);
+  const place: SavedPlaceDTO = {
+    id: uid("pl"),
+    name: input.name,
+    country: input.country || "",
+    category: input.category || "Landmark",
+    visited: Boolean(input.visited),
+    notes: input.notes || "",
+    coordinates: input.coordinates ?? { lat: 0, lng: 0 },
+  };
+  s.savedPlaces.unshift(place);
+  logActivity(s, "travel", "PLACE_SAVED", `Pinned '${place.name}'`);
+  await syncSnapshotToPostgres(user.id, s);
+  return place;
+}
+
+export async function toggleSavedPlaceRepo(
+  user: SessionUser,
+  placeId: string
+): Promise<SavedPlaceDTO | null> {
+  const s = await ensureUserStore(user);
+  const place = s.savedPlaces.find((p) => p.id === placeId);
+  if (!place) return null;
+  place.visited = !place.visited;
+  await syncSnapshotToPostgres(user.id, s);
+  return place;
+}
+
+export async function deleteSavedPlaceRepo(user: SessionUser, placeId: string): Promise<boolean> {
+  const s = await ensureUserStore(user);
+  const idx = s.savedPlaces.findIndex((p) => p.id === placeId);
+  if (idx === -1) return false;
+  s.savedPlaces.splice(idx, 1);
+  await syncSnapshotToPostgres(user.id, s);
+  return true;
+}
+
 export async function logLearningMinutesRepo(
   user: SessionUser,
   goalId: string,
@@ -642,6 +750,20 @@ export async function addRecipeRepo(
   };
   s.recipes.unshift(rec);
   logActivity(s, "food", "RECIPE_SAVED", `Saved recipe '${rec.title}'`);
+  await syncSnapshotToPostgres(user.id, s);
+  return rec;
+}
+
+export async function updateRecipeRepo(
+  user: SessionUser,
+  recipeId: string,
+  patch: Partial<Omit<RecipeDTO, "id">>
+): Promise<RecipeDTO | null> {
+  const s = await ensureUserStore(user);
+  const rec = s.recipes.find((r) => r.id === recipeId);
+  if (!rec) return null;
+  Object.assign(rec, patch);
+  logActivity(s, "food", "RECIPE_UPDATED", `Updated recipe '${rec.title}'`);
   await syncSnapshotToPostgres(user.id, s);
   return rec;
 }

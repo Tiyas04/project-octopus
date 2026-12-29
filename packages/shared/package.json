@@ -8,7 +8,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./types": "./src/types.ts",
-    "./worlds": "./src/worlds.ts"
+    "./worlds": "./src/worlds.ts",
+    "./theme": "./src/theme.ts",
+    "./api": "./src/api.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

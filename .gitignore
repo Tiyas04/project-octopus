@@ -16,9 +16,12 @@ node_modules
 # turborepo
 .turbo
 
-# next.js
+# next.js & expo
 .next/
 out/
+.expo/
+apps/*/.expo/
+apps/*/expo-env.d.ts
 
 # production
 build/
