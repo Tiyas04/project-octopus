@@ -15,4 +15,17 @@ config.resolver.nodeModulesPaths = [
   path.resolve(monorepoRoot, "node_modules"),
 ];
 
+// Silence upstream react-native-web@0.22 exports mismatch for `dist/index`
+// (`./dist/*` maps to `./dist/*/index.js` instead of `./dist/index.js`).
+const defaultResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName === "react-native-web/dist/index") {
+    moduleName = "react-native-web/dist/index.js";
+  }
+  if (defaultResolveRequest) {
+    return defaultResolveRequest(context, moduleName, platform);
+  }
+  return context.resolveRequest(context, moduleName, platform);
+};
+
 module.exports = config;

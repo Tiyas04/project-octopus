@@ -10,10 +10,12 @@ import {
 } from "react-native";
 import { HW_COLORS } from "@dayspace/shared";
 import {
+  DISPLAY_FONT,
   HwKeycap,
   HwLcd,
   HwModule,
   HwTicket,
+  HwTopBar,
   HwUnitHeader,
   HwWell,
   MONO_FONT,
@@ -66,6 +68,7 @@ export default function GrowthScreen() {
 
   return (
     <SafeAreaView style={styles.root}>
+      <HwTopBar code="LOG-04" label="Growth Space" ledColor={HW_COLORS.olive} />
       <ScrollView
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={() => void refresh()} />}
@@ -234,9 +237,9 @@ export default function GrowthScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: HW_COLORS.putty },
-  scroll: { padding: 14, gap: 14 },
-  heading: { fontSize: 26, fontWeight: "800", letterSpacing: -0.5, color: HW_COLORS.ink },
+  root: { flex: 1, backgroundColor: "transparent" },
+  scroll: { padding: 14, gap: 14, maxWidth: 1440, width: "100%", alignSelf: "center" },
+  heading: { fontFamily: DISPLAY_FONT, fontSize: 28, fontWeight: "700", letterSpacing: -0.6, color: HW_COLORS.ink },
   lcdRow: { flexDirection: "row", alignItems: "center", gap: 14 },
   lcdDivider: { width: 1, height: 38, backgroundColor: "rgba(44,224,160,0.22)" },
   lcdLabel: { fontFamily: MONO_FONT, fontSize: 8.5, letterSpacing: 1.5, color: HW_COLORS.lcdMuted },

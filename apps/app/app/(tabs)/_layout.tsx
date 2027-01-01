@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Tabs, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HW_COLORS } from "@dayspace/shared";
-import { HwLed, MONO_FONT, triggerKeyHaptic } from "@/components/HardwareUI";
+import { HwLed, MONO_FONT, triggerKeyHaptic, useIsWide } from "@/components/HardwareUI";
 
 const TAB_ITEMS = [
   { name: "index", href: "/(tabs)" as const, label: "DECK", led: HW_COLORS.orange },
@@ -11,19 +11,23 @@ const TAB_ITEMS = [
   { name: "planner", href: "/(tabs)/planner" as const, label: "CAL", led: HW_COLORS.cobalt },
   { name: "growth", href: "/(tabs)/growth" as const, label: "LOG", led: HW_COLORS.olive },
   { name: "journal", href: "/(tabs)/journal" as const, label: "FOL", led: HW_COLORS.terracotta },
+  { name: "more", href: "/(tabs)/more" as const, label: "RACK", led: HW_COLORS.mint },
 ] as const;
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const wide = useIsWide();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        sceneStyle: { backgroundColor: HW_COLORS.putty },
+        sceneStyle: { backgroundColor: "transparent" },
       }}
-      tabBar={({ state }) => (
+      tabBar={({ state }) => {
+        if (wide) return null;
+        return (
         <View style={[styles.dockOuter, { paddingBottom: Math.max(insets.bottom, 10) }]}>
           <View style={styles.dockChassis}>
             {state.routes.map((route, idx) => {
@@ -43,7 +47,7 @@ export default function TabsLayout() {
                     pressed && styles.keyPressed,
                   ]}
                 >
-                  <HwLed color={focused ? "#FFFFFF" : meta.led} size={6} />
+                  <HwLed color={focused ? "#FFFFFF" : meta.led} size={5} />
                   <Text
                     style={[
                       styles.keyText,
@@ -57,13 +61,15 @@ export default function TabsLayout() {
             })}
           </View>
         </View>
-      )}
+        );
+      }}
     >
       <Tabs.Screen name="index" options={{ title: "Deck" }} />
       <Tabs.Screen name="tasks" options={{ title: "Tasks" }} />
       <Tabs.Screen name="planner" options={{ title: "Planner" }} />
       <Tabs.Screen name="growth" options={{ title: "Growth" }} />
       <Tabs.Screen name="journal" options={{ title: "Journal" }} />
+      <Tabs.Screen name="more" options={{ title: "Rack" }} />
     </Tabs>
   );
 }
@@ -71,13 +77,13 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   dockOuter: {
     backgroundColor: HW_COLORS.putty,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingTop: 6,
   },
   dockChassis: {
     flexDirection: "row",
-    gap: 6,
-    padding: 6,
+    gap: 4,
+    padding: 5,
     borderRadius: 12,
     backgroundColor: HW_COLORS.graphitePanel,
     borderWidth: 1,
@@ -111,8 +117,8 @@ const styles = StyleSheet.create({
   },
   keyText: {
     fontFamily: MONO_FONT,
-    fontSize: 9.5,
+    fontSize: 8.5,
     fontWeight: "700",
-    letterSpacing: 1.4,
+    letterSpacing: 1,
   },
 });

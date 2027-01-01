@@ -10,10 +10,12 @@ import {
 } from "react-native";
 import { HW_COLORS, type Priority, type TaskStatus } from "@dayspace/shared";
 import {
+  DISPLAY_FONT,
   HwKeycap,
   HwLed,
   HwModule,
   HwTicket,
+  HwTopBar,
   HwUnitHeader,
   HwWell,
   MONO_FONT,
@@ -79,6 +81,7 @@ export default function TasksScreen() {
 
   return (
     <SafeAreaView style={styles.root}>
+      <HwTopBar code="TKT-03" label="Tasks & Projects" ledColor="#1F5E5B" />
       <ScrollView
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={() => void refresh()} />}
@@ -188,9 +191,9 @@ export default function TasksScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: HW_COLORS.putty },
-  scroll: { padding: 14, gap: 14 },
-  heading: { fontSize: 26, fontWeight: "800", letterSpacing: -0.5, color: HW_COLORS.ink },
+  root: { flex: 1, backgroundColor: "transparent" },
+  scroll: { padding: 14, gap: 14, maxWidth: 1440, width: "100%", alignSelf: "center" },
+  heading: { fontFamily: DISPLAY_FONT, fontSize: 28, fontWeight: "700", letterSpacing: -0.6, color: HW_COLORS.ink },
   input: { fontSize: 15, fontWeight: "600", color: HW_COLORS.ink },
   row: { flexDirection: "row", gap: 6 },
   filterStrip: { flexDirection: "row", gap: 6, padding: 6 },

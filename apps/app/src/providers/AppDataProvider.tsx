@@ -4,12 +4,14 @@ import {
   createDayspaceClient,
   type DayspaceClient,
   type DayspaceSnapshot,
+  type ProviderStatusDTO,
 } from "@dayspace/shared";
 import { APP_ENV } from "@/lib/env";
 
 interface AppDataContextValue {
   client: DayspaceClient;
   snapshot: DayspaceSnapshot | null;
+  providers: ProviderStatusDTO[];
   loading: boolean;
   error: string | null;
   refresh: () => Promise<void>;
@@ -22,6 +24,7 @@ const AppDataContext = createContext<AppDataContextValue | null>(null);
 export function AppDataProvider({ children }: { children: React.ReactNode }) {
   const { isSignedIn, getToken } = useAuth();
   const [snapshot, setSnapshot] = useState<DayspaceSnapshot | null>(null);
+  const [providers, setProviders] = useState<ProviderStatusDTO[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -45,6 +48,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     if (!isSignedIn) {
       setSnapshot(null);
+      setProviders([]);
       return;
     }
     setLoading(true);
@@ -52,6 +56,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     try {
       const data = await client.getSnapshot();
       setSnapshot(data.snapshot);
+      setProviders(data.providers);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not reach DAYSPACE API");
     } finally {
@@ -64,13 +69,14 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       void refresh();
     } else {
       setSnapshot(null);
+      setProviders([]);
       setError(null);
     }
   }, [isSignedIn, refresh]);
 
   const value = useMemo(
-    () => ({ client, snapshot, loading, error, refresh, statusMessage, notify }),
-    [client, snapshot, loading, error, refresh, statusMessage, notify]
+    () => ({ client, snapshot, providers, loading, error, refresh, statusMessage, notify }),
+    [client, snapshot, providers, loading, error, refresh, statusMessage, notify]
   );
 
   return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;

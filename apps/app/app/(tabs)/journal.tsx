@@ -10,12 +10,15 @@ import {
 } from "react-native";
 import { HW_COLORS } from "@dayspace/shared";
 import {
+  DISPLAY_FONT,
   HwKeycap,
   HwModule,
   HwTicket,
+  HwTopBar,
   HwUnitHeader,
   HwWell,
   MONO_FONT,
+  SERIF_FONT,
 } from "@/components/HardwareUI";
 import { useAppData } from "@/providers/AppDataProvider";
 
@@ -59,6 +62,7 @@ export default function JournalScreen() {
 
   return (
     <SafeAreaView style={styles.root}>
+      <HwTopBar code="FOL-05" label="Journal Studio" ledColor={HW_COLORS.terracotta} />
       <ScrollView
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={() => void refresh()} />}
@@ -71,7 +75,7 @@ export default function JournalScreen() {
           />
           <Text style={styles.heading}>Journal Studio</Text>
 
-          <View style={styles.paperSheet}>
+          <HwWell paper style={styles.paperSheet}>
             <TextInput
               value={title}
               onChangeText={setTitle}
@@ -100,7 +104,7 @@ export default function JournalScreen() {
               placeholderTextColor="#A59D8E"
               style={styles.paperBody}
             />
-          </View>
+          </HwWell>
 
           <View style={styles.btnRow}>
             <HwKeycap
@@ -160,20 +164,17 @@ export default function JournalScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: HW_COLORS.putty },
-  scroll: { padding: 14, gap: 14 },
-  heading: { fontSize: 26, fontWeight: "800", letterSpacing: -0.5, color: HW_COLORS.ink },
+  root: { flex: 1, backgroundColor: "transparent" },
+  scroll: { padding: 14, gap: 14, maxWidth: 1440, width: "100%", alignSelf: "center" },
+  heading: { fontFamily: DISPLAY_FONT, fontSize: 28, fontWeight: "700", letterSpacing: -0.6, color: HW_COLORS.ink },
   paperSheet: {
-    backgroundColor: HW_COLORS.paper,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: "rgba(24,25,27,0.18)",
-    padding: 14,
+    padding: 18,
     gap: 12,
   },
   paperTitle: {
-    fontSize: 22,
-    fontWeight: "600",
+    fontFamily: SERIF_FONT,
+    fontSize: 26,
+    fontWeight: "400",
     color: HW_COLORS.ink,
     borderBottomWidth: 1,
     borderBottomColor: "rgba(24,25,27,0.14)",
@@ -181,9 +182,10 @@ const styles = StyleSheet.create({
   },
   moodRow: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   paperBody: {
-    minHeight: 150,
-    fontSize: 15,
-    lineHeight: 23,
+    fontFamily: SERIF_FONT,
+    minHeight: 170,
+    fontSize: 16,
+    lineHeight: 26,
     color: "#2A2622",
   },
   btnRow: { flexDirection: "row", gap: 8 },
