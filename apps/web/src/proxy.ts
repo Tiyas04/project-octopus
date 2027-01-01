@@ -18,11 +18,17 @@ function readRuntimeEnv(name: string): string | undefined {
 
 function getAllowedOrigin(origin: string | null): string | null {
   if (!origin) return null;
-  const appUrl = readRuntimeEnv("NEXT_PUBLIC_APP_URL");
+  const normalized = origin.replace(/\/+$/, "");
+  const appUrl = readRuntimeEnv("NEXT_PUBLIC_APP_URL")?.replace(/\/+$/, "");
+  const extraOrigins = (readRuntimeEnv("CORS_ALLOWED_ORIGINS") ?? "")
+    .split(",")
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
   if (
-    origin.startsWith("http://localhost:") ||
-    origin.startsWith("http://127.0.0.1:") ||
-    (appUrl && origin === appUrl.replace(/\/+$/, ""))
+    normalized.startsWith("http://localhost:") ||
+    normalized.startsWith("http://127.0.0.1:") ||
+    (appUrl && normalized === appUrl) ||
+    extraOrigins.includes(normalized)
   ) {
     return origin;
   }
@@ -31,6 +37,7 @@ function getAllowedOrigin(origin: string | null): string | null {
 
 function attachCorsHeaders(res: NextResponse, origin: string) {
   res.headers.set("Access-Control-Allow-Origin", origin);
+  res.headers.set("Vary", "Origin");
   res.headers.set("Access-Control-Allow-Credentials", "true");
   res.headers.set("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,DELETE,OPTIONS");
   res.headers.set("Access-Control-Allow-Headers", "Authorization, Content-Type");
